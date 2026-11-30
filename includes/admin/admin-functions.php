@@ -29,95 +29,154 @@ if ( ! class_exists( 'DDWCWL_Admin_Functions' ) ) {
 		}
 
 		/**
-		 * Settings grouped by configuration tab: option key => sanitize type.
-		 *
-		 * @return array
-		 */
-		public static function ddwcwl_get_settings_schema() {
-			$schema = [
-				'ddwcwl-general-configuration-fields'    => [
-					'enabled'               => 'checkbox',
-					'require_login'         => 'checkbox',
-					'include_backorders'    => 'checkbox',
-					'excluded_products'     => 'ids',
-					'excluded_categories'   => 'ids',
-					'waiting_list_endpoint' => 'slug',
-				],
-				'ddwcwl-display-configuration-fields'    => [
-					'form_title'            => 'text',
-					'form_description'      => 'text',
-					'form_note'             => 'text',
-					'join_button_text'      => 'text',
-					'email_placeholder'     => 'text',
-					'leave_button_text'     => 'text',
-					'joined_title'          => 'text',
-					'joined_message'        => 'text',
-					'show_form_icon'        => 'checkbox',
-					'show_subscriber_count' => 'checkbox',
-					'show_queue_position'   => 'checkbox',
-					'button_bg_color'       => 'color',
-					'button_text_color'     => 'color',
-					'privacy_consent'       => 'checkbox',
-					'privacy_consent_text'  => 'html',
-					'use_custom_notices'    => 'checkbox',
-					'notice_bg_color'       => 'color',
-					'notice_color'          => 'color',
-					'notice_font_size'      => 'css_size',
-					'notice_border_radius'  => 'css_size',
-				],
-				'ddwcwl-restock-configuration-fields'    => [
-					'mail_automatically' => 'checkbox',
-				],
-				'ddwcwl-email-settings-fields'           => [
-					'email_button_text'  => 'text',
-					'email_button_color' => 'color',
-				],
-				'ddwcwl-shortcodes-configuration-fields' => [
-					'waiting_list_template_shortcode' => 'text',
-				],
-			];
-
-			// Each email screen saves only its own slice of the shared email settings option.
-			foreach ( array_keys( DDWCWL_File_Handler::ddwcwl_get_email_defaults() ) as $type ) {
-				$schema[ 'ddwcwl-email-' . $type . '-fields' ] = [ 'email_settings' => 'email_settings' ];
-			}
-
-			return $schema;
-		}
-
-		/**
-		 * Register every setting with a type-specific sanitizer.
+		 * Register every setting with its sanitizer.
 		 *
 		 * @return void
 		 */
 		public function ddwcwl_register_settings() {
-			$sanitizers = [
-				'checkbox'       => function ( $value ) {
-					return 'yes' === $value ? 'yes' : '';
-				},
-				'ids'            => function ( $ids ) {
-					return array_values( array_filter( array_map( 'absint', (array) $ids ) ) );
-				},
-				'slug'           => function ( $value ) {
-					$value = sanitize_title( $value );
-					return $value ? $value : 'waitlist';
-				},
-				'text'           => 'sanitize_text_field',
-				'html'           => 'wp_kses_post',
-				'color'          => function ( $value ) {
-					return (string) sanitize_hex_color( $value );
-				},
-				'css_size'       => function ( $value ) {
-					return preg_match( '/^\d+(\.\d+)?(px|em|rem|%)$/', trim( (string) $value ) ) ? trim( $value ) : '';
-				},
-				'email_settings' => [ $this, 'ddwcwl_sanitize_email_settings' ],
+			$checkbox = [
+				'type'              => 'string',
+				'sanitize_callback' => [ $this, 'ddwcwl_sanitize_checkbox' ],
+			];
+			$ids      = [
+				'type'              => 'array',
+				'sanitize_callback' => [ $this, 'ddwcwl_sanitize_ids' ],
+			];
+			$slug     = [
+				'type'              => 'string',
+				'sanitize_callback' => [ $this, 'ddwcwl_sanitize_endpoint' ],
+			];
+			$text     = [
+				'type'              => 'string',
+				'sanitize_callback' => 'sanitize_text_field',
+			];
+			$html     = [
+				'type'              => 'string',
+				'sanitize_callback' => 'wp_kses_post',
+			];
+			$color    = [
+				'type'              => 'string',
+				'sanitize_callback' => [ $this, 'ddwcwl_sanitize_color' ],
+			];
+			$css_size = [
+				'type'              => 'string',
+				'sanitize_callback' => [ $this, 'ddwcwl_sanitize_css_size' ],
+			];
+			$batch    = [
+				'type'              => 'integer',
+				'sanitize_callback' => [ $this, 'ddwcwl_sanitize_batch_size' ],
+			];
+			$emails   = [
+				'type'              => 'array',
+				'sanitize_callback' => [ $this, 'ddwcwl_sanitize_email_settings' ],
 			];
 
-			foreach ( self::ddwcwl_get_settings_schema() as $group => $fields ) {
-				foreach ( $fields as $key => $type ) {
-					register_setting( $group, '_ddwcwl_' . $key, [ 'sanitize_callback' => $sanitizers[ $type ] ] );
-				}
-			}
+			register_setting( 'ddwcwl-general-configuration-fields', '_ddwcwl_enabled', $checkbox );
+			register_setting( 'ddwcwl-general-configuration-fields', '_ddwcwl_require_login', $checkbox );
+			register_setting( 'ddwcwl-general-configuration-fields', '_ddwcwl_include_backorders', $checkbox );
+			register_setting( 'ddwcwl-general-configuration-fields', '_ddwcwl_excluded_products', $ids );
+			register_setting( 'ddwcwl-general-configuration-fields', '_ddwcwl_excluded_categories', $ids );
+			register_setting( 'ddwcwl-general-configuration-fields', '_ddwcwl_waiting_list_endpoint', $slug );
+
+			register_setting( 'ddwcwl-display-configuration-fields', '_ddwcwl_form_title', $text );
+			register_setting( 'ddwcwl-display-configuration-fields', '_ddwcwl_form_description', $text );
+			register_setting( 'ddwcwl-display-configuration-fields', '_ddwcwl_form_note', $text );
+			register_setting( 'ddwcwl-display-configuration-fields', '_ddwcwl_join_button_text', $text );
+			register_setting( 'ddwcwl-display-configuration-fields', '_ddwcwl_email_placeholder', $text );
+			register_setting( 'ddwcwl-display-configuration-fields', '_ddwcwl_leave_button_text', $text );
+			register_setting( 'ddwcwl-display-configuration-fields', '_ddwcwl_joined_title', $text );
+			register_setting( 'ddwcwl-display-configuration-fields', '_ddwcwl_joined_message', $text );
+			register_setting( 'ddwcwl-display-configuration-fields', '_ddwcwl_show_form_icon', $checkbox );
+			register_setting( 'ddwcwl-display-configuration-fields', '_ddwcwl_show_subscriber_count', $checkbox );
+			register_setting( 'ddwcwl-display-configuration-fields', '_ddwcwl_show_queue_position', $checkbox );
+			register_setting( 'ddwcwl-display-configuration-fields', '_ddwcwl_button_bg_color', $color );
+			register_setting( 'ddwcwl-display-configuration-fields', '_ddwcwl_button_text_color', $color );
+			register_setting( 'ddwcwl-display-configuration-fields', '_ddwcwl_privacy_consent', $checkbox );
+			register_setting( 'ddwcwl-display-configuration-fields', '_ddwcwl_privacy_consent_text', $html );
+			register_setting( 'ddwcwl-display-configuration-fields', '_ddwcwl_use_custom_notices', $checkbox );
+			register_setting( 'ddwcwl-display-configuration-fields', '_ddwcwl_notice_bg_color', $color );
+			register_setting( 'ddwcwl-display-configuration-fields', '_ddwcwl_notice_color', $color );
+			register_setting( 'ddwcwl-display-configuration-fields', '_ddwcwl_notice_font_size', $css_size );
+			register_setting( 'ddwcwl-display-configuration-fields', '_ddwcwl_notice_border_radius', $css_size );
+
+			register_setting( 'ddwcwl-restock-configuration-fields', '_ddwcwl_mail_automatically', $checkbox );
+			register_setting( 'ddwcwl-restock-configuration-fields', '_ddwcwl_batch_size', $batch );
+
+			register_setting( 'ddwcwl-email-settings-fields', '_ddwcwl_email_button_text', $text );
+			register_setting( 'ddwcwl-email-settings-fields', '_ddwcwl_email_button_color', $color );
+
+			register_setting( 'ddwcwl-shortcodes-configuration-fields', '_ddwcwl_waiting_list_template_shortcode', $text );
+
+			// Each email screen saves only its own slice of the shared email settings option.
+			register_setting( 'ddwcwl-email-back_in_stock-fields', '_ddwcwl_email_settings', $emails );
+			register_setting( 'ddwcwl-email-subscribed-fields', '_ddwcwl_email_settings', $emails );
+			register_setting( 'ddwcwl-email-admin_signup-fields', '_ddwcwl_email_settings', $emails );
+		}
+
+		/**
+		 * Sanitize a checkbox: "yes" or empty.
+		 *
+		 * @param mixed $value Submitted value.
+		 * @return string
+		 */
+		public function ddwcwl_sanitize_checkbox( $value ) {
+			return 'yes' === $value ? 'yes' : '';
+		}
+
+		/**
+		 * Sanitize a list of product or category IDs.
+		 *
+		 * @param mixed $value Submitted value.
+		 * @return int[]
+		 */
+		public function ddwcwl_sanitize_ids( $value ) {
+			return array_values( array_filter( array_map( 'absint', (array) $value ) ) );
+		}
+
+		/**
+		 * Sanitize the My Account endpoint slug.
+		 *
+		 * @param mixed $value Submitted value.
+		 * @return string
+		 */
+		public function ddwcwl_sanitize_endpoint( $value ) {
+			$value = sanitize_title( (string) $value );
+
+			return $value ? $value : 'waitlist';
+		}
+
+		/**
+		 * Sanitize a hex color.
+		 *
+		 * @param mixed $value Submitted value.
+		 * @return string
+		 */
+		public function ddwcwl_sanitize_color( $value ) {
+			return (string) sanitize_hex_color( (string) $value );
+		}
+
+		/**
+		 * Sanitize a CSS size such as 16px, 1.2em, 1rem or 50%.
+		 *
+		 * @param mixed $value Submitted value.
+		 * @return string
+		 */
+		public function ddwcwl_sanitize_css_size( $value ) {
+			$value = trim( (string) $value );
+
+			return preg_match( '/^\d+(\.\d+)?(px|em|rem|%)$/', $value ) ? $value : '';
+		}
+
+		/**
+		 * Sanitize the emails per batch: 1 to 500, 50 when empty.
+		 *
+		 * @param mixed $value Submitted value.
+		 * @return int
+		 */
+		public function ddwcwl_sanitize_batch_size( $value ) {
+			$value = absint( $value );
+
+			return $value ? min( $value, 500 ) : 50;
 		}
 
 		/**

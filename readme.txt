@@ -34,7 +34,7 @@ Everything runs inside your store. Subscribers are saved in your WordPress datab
 1. A product sells out. The waitlist form appears on its page automatically, in classic and block themes.
 2. A shopper enters their email (logged in customers just click the button) and is told their place in line. A signup confirmation email follows.
 3. You add stock in WooCommerce, by hand, through an import, the REST API, a refund or a cancelled order.
-4. The plugin emails everyone waiting in the background, first come first served, in batches of 50 so a long list never slows your store.
+4. The plugin emails everyone waiting in the background, first come first served, in batches (50 by default) so a long list never slows your store.
 
 = What the free plugin does =
 
@@ -62,6 +62,7 @@ Everything runs inside your store. Subscribers are saved in your WordPress datab
 === Restock emails ===
 
 * Waiting customers are emailed automatically when a product or variation comes back in stock. You can switch this off and send them yourself.
+* Set how many customers are emailed per background batch, to stay within your mail server's limits.
 * Three emails, each with its own on/off switch and an editable subject, heading and content: **Back in Stock**, **Signup Confirmation** and an **Admin Alert** for every new signup.
 * Placeholders such as {customer_name}, {product_name}, {product_price}, {queue_position} and {waiting_count}.
 * Preview any email and send a test copy from the settings screen.
@@ -97,7 +98,7 @@ Everything runs inside your store. Subscribers are saved in your WordPress datab
 
 === Control restocks ===
 
-* **Smart restock rules**: a minimum stock level, a number of customers per unit that comes back, and your own batch size.
+* **Smart restock rules**: a minimum stock level and a number of customers per unit that comes back.
 * **Expected restock date** and a note per product or variation, shown on the form.
 * **Extra fields**: units wanted and phone number.
 * **Double opt-in** for guests, with automatic cleanup of unconfirmed signups.
@@ -125,7 +126,7 @@ Yes. Each sold out variation has its own waitlist. When a shopper picks a sold o
 
 = When are the back in stock emails sent? =
 
-As soon as the product or variation is in stock again, whatever changed the stock: the product editor, an import, the REST API, a refund or a cancelled order. Emails go out in the background through Action Scheduler, 50 at a time, oldest signup first.
+As soon as the product or variation is in stock again, whatever changed the stock: the product editor, an import, the REST API, a refund or a cancelled order. Emails go out in the background through Action Scheduler, oldest signup first, in batches of 50. You can change the batch size under **Configuration > Restock Rules**.
 
 = Can I send the emails myself instead? =
 
@@ -173,9 +174,9 @@ Subscribers are stored in your WordPress database and emails go out through the 
 **1. Gravatar (avatar images)**
 
 * What it is: Gravatar, the avatar service run by Automattic, used through WordPress core's `get_avatar_url()`.
-* What it is used for: Showing the administrator's avatar in the plugin dashboard header and each subscriber's avatar in the Recent Signups list on the plugin dashboard. This is standard WordPress behaviour.
+* What it is used for: Showing the logged in administrator's own avatar in the plugin dashboard header. This is standard WordPress behaviour. Subscriber avatars are never loaded.
 * When data is sent: When the plugin dashboard is viewed and avatars are turned on under **Settings > Discussion**. Turning avatars off there stops the requests.
-* What data is sent: A hash of the administrator's or subscriber's email address inside the image URL, plus the usual details of the administrator's browser request, such as IP address and user agent.
+* What data is sent: A hash of the administrator's email address inside the image URL, plus the usual details of the administrator's browser request, such as IP address and user agent.
 * Terms of Service: https://gravatar.com/tos
 * Privacy Policy: https://gravatar.com/privacy
 
@@ -222,7 +223,7 @@ Two third party libraries used by the admin screens ship unmodified under the MI
 * New: Waitlist form on out of stock simple products and each sold out variation, in classic and block themes.
 * New: Guest and logged in signups, with optional login requirement, backorder support and product or category exclusions.
 * New: Waiting count before joining and place in line after joining.
-* New: Automatic back in stock emails, sent oldest signup first in background batches of 50.
+* New: Automatic back in stock emails, sent oldest signup first in background batches, with an adjustable batch size.
 * New: Editable Back in Stock, Signup Confirmation and Admin Alert emails with preview and test send.
 * New: Consent checkbox, invisible spam protection, one click unsubscribe, and WordPress personal data export and erase.
 * New: Dashboard, Subscribers and Products screens, a Waitlist column on the Products list and a My Waiting List page in My Account.

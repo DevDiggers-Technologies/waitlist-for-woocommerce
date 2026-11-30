@@ -23,25 +23,11 @@ if ( ! class_exists( 'DDWCWL_Restock_Configuration_Template' ) ) {
 		public function __construct() {
 			global $ddwcwl_waiting_list;
 
-			$locked = function ( $key, $label, $description, $value ) {
-				return ddfw_locked_field(
-					[
-						'type'              => 'number',
-						'label'             => $label,
-						'description'       => $description,
-						'id'                => str_replace( '_', '-', $key ),
-						'value'             => $value,
-						'custom_attributes' => [ 'step' => '1' ],
-					],
-					'ddwcwl'
-				);
-			};
-
 			$args = [
 				[
 					'header' => [
 						'heading'     => esc_html__( 'Restock Emails', 'devdiggers-waitlist-for-woocommerce' ),
-						'description' => esc_html__( 'When stock returns, waiting customers are emailed in the background in batches of 50, first come first served. Works for every stock change: product edits, imports, the REST API, refunds and cancelled orders.', 'devdiggers-waitlist-for-woocommerce' ),
+						'description' => esc_html__( 'When stock returns, waiting customers are emailed in the background in batches, first come first served. Works for every stock change: product edits, imports, the REST API, refunds and cancelled orders.', 'devdiggers-waitlist-for-woocommerce' ),
 					],
 					'fields' => [
 						[
@@ -52,10 +38,36 @@ if ( ! class_exists( 'DDWCWL_Restock_Configuration_Template' ) ) {
 							'id'             => 'ddwcwl-mail-automatically',
 							'value'          => $ddwcwl_waiting_list['mail_automatically'],
 						],
-						$locked( 'min_stock_threshold', esc_html__( 'Minimum Stock', 'devdiggers-waitlist-for-woocommerce' ), esc_html__( 'Wait until at least this many units are available before emailing anyone.', 'devdiggers-waitlist-for-woocommerce' ), 1 ),
-						$locked( 'notify_ratio', esc_html__( 'Customers per Unit', 'devdiggers-waitlist-for-woocommerce' ), esc_html__( 'Email only this many customers for every unit that comes back, so 3 units never trigger 200 emails. The rest stay in line for the next restock.', 'devdiggers-waitlist-for-woocommerce' ), 0 ),
-						$locked( 'batch_size', esc_html__( 'Emails per Batch', 'devdiggers-waitlist-for-woocommerce' ), esc_html__( 'Tune the background batch size to your mail server limits.', 'devdiggers-waitlist-for-woocommerce' ), 50 ),
+						[
+							'type'              => 'number',
+							'label'             => esc_html__( 'Emails per Batch', 'devdiggers-waitlist-for-woocommerce' ),
+							'description'       => esc_html__( 'How many customers are emailed in each background batch. Lower it if your mail server limits how many emails you can send at once. Default: 50.', 'devdiggers-waitlist-for-woocommerce' ),
+							'id'                => 'ddwcwl-batch-size',
+							'value'             => $ddwcwl_waiting_list['batch_size'],
+							'custom_attributes' => [
+								'min'  => '1',
+								'max'  => '500',
+								'step' => '1',
+							],
+						],
 					],
+				],
+				[
+					'header'            => [
+						'heading'     => esc_html__( 'Smart Restock Rules', 'devdiggers-waitlist-for-woocommerce' ),
+						'description' => esc_html__( 'Decide how much stock should trigger emails.', 'devdiggers-waitlist-for-woocommerce' ),
+					],
+					'after_header_html' => ddfw_get_upgrade_to_pro_section(
+						DDWCWL_Admin_Dashboard::ddwcwl_get_upgrade_args(
+							'restock-rules',
+							esc_html__( 'Match restock emails to the stock you actually have', 'devdiggers-waitlist-for-woocommerce' ),
+							esc_html__( 'Pro adds rules for when and how many customers to email, so 3 units never trigger 200 emails.', 'devdiggers-waitlist-for-woocommerce' ),
+							[
+								esc_html__( 'Minimum stock level before anyone is emailed', 'devdiggers-waitlist-for-woocommerce' ),
+								esc_html__( 'Customers emailed per unit that comes back; the rest stay in line', 'devdiggers-waitlist-for-woocommerce' ),
+							]
+						)
+					),
 				],
 				[
 					'header'            => [

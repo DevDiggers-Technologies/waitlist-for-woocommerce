@@ -78,7 +78,6 @@ if ( ! class_exists( 'DDWCWL_Products_List_Template' ) ) {
 				'stock'       => esc_html__( 'Stock', 'devdiggers-waitlist-for-woocommerce' ),
 				'waiting'     => esc_html__( 'Waiting', 'devdiggers-waitlist-for-woocommerce' ),
 				'notified'    => esc_html__( 'Notified', 'devdiggers-waitlist-for-woocommerce' ),
-				'revenue'     => '<span class="ddfw-upgrade-to-pro-tag-wrapper ddwcwl-locked-column">' . esc_html__( 'Recovered Revenue', 'devdiggers-waitlist-for-woocommerce' ) . ' ' . ddfw_get_pro_tag() . '</span>',
 				'last_signup' => esc_html__( 'Last Signup', 'devdiggers-waitlist-for-woocommerce' ),
 			];
 		}
@@ -202,8 +201,6 @@ if ( ! class_exists( 'DDWCWL_Products_List_Template' ) ) {
 					return '<strong>' . esc_html( number_format_i18n( $item->waiting ) ) . '</strong>';
 				case 'notified':
 					return esc_html( number_format_i18n( $item->notified ) );
-				case 'revenue':
-					return '<span aria-hidden="true">&ndash;</span>';
 				case 'last_signup':
 					return esc_html( date_i18n( get_option( 'date_format' ), strtotime( $item->last_signup ) ) );
 			}

@@ -133,7 +133,6 @@ $pro_logic = [
 	'_ddwcwl_allowance',
 	"\$ddwcwl_waiting_list['notify_ratio']",
 	"\$ddwcwl_waiting_list['min_stock_threshold']",
-	"\$ddwcwl_waiting_list['batch_size']",
 	'send_reminders',
 	'get_reminders_due',
 	'DDWCWL_Reminder_Email',
@@ -170,7 +169,7 @@ foreach ( $php as $relative => $contents ) {
 // 5. No Pro-only setting is registered, so a crafted options.php or wizard POST has nothing to write.
 $admin_functions = ddwcwl_read( $root . 'includes/admin/admin-functions.php' );
 
-foreach ( [ 'retention_days', 'form_style', 'show_on_archive', 'show_restock_date', 'ask_quantity', 'ask_phone', 'double_optin', 'optin_expiry_days', 'min_stock_threshold', 'notify_ratio', 'batch_size', 'reserve_hours', 'enable_coupon', 'coupon_type', 'coupon_amount', 'coupon_expiry_days', 'webhook_url', 'webhook_secret', 'webhook_events', 'reminder_delay_days', 'email_log_days' ] as $needle ) {
+foreach ( [ 'retention_days', 'form_style', 'show_on_archive', 'show_restock_date', 'ask_quantity', 'ask_phone', 'double_optin', 'optin_expiry_days', 'min_stock_threshold', 'notify_ratio', 'reserve_hours', 'enable_coupon', 'coupon_type', 'coupon_amount', 'coupon_expiry_days', 'webhook_url', 'webhook_secret', 'webhook_events', 'reminder_delay_days', 'email_log_days' ] as $needle ) {
 	if ( false !== strpos( $admin_functions, "'{$needle}'" ) ) {
 		$errors[] = "Pro setting '{$needle}' is registered in includes/admin/admin-functions.php.";
 	}

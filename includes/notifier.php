@@ -24,7 +24,7 @@ if ( ! class_exists( 'DDWCWL_Notifier' ) ) {
 		const BATCH_HOOK = 'ddwcwl_process_restock';
 
 		/**
-		 * Emails sent per background batch, so large lists never hit mail server limits.
+		 * Default emails per background batch, so large lists never hit mail server limits.
 		 *
 		 * @var int
 		 */
@@ -93,6 +93,19 @@ if ( ! class_exists( 'DDWCWL_Notifier' ) ) {
 		}
 
 		/**
+		 * Emails per background batch, from the Emails per Batch setting (1 to 500).
+		 *
+		 * @return int
+		 */
+		public static function get_batch_size() {
+			global $ddwcwl_waiting_list;
+
+			$size = absint( $ddwcwl_waiting_list['batch_size'] ?? self::BATCH_SIZE );
+
+			return $size ? min( $size, 500 ) : self::BATCH_SIZE;
+		}
+
+		/**
 		 * Send one batch, then queue the next while customers are still waiting and stock remains.
 		 *
 		 * @param int $product_id Product ID.
@@ -105,7 +118,7 @@ if ( ! class_exists( 'DDWCWL_Notifier' ) ) {
 				return;
 			}
 
-			$batch = $this->subscribers->get_waiting_batch( $product_id, self::BATCH_SIZE );
+			$batch = $this->subscribers->get_waiting_batch( $product_id, self::get_batch_size() );
 
 			foreach ( $batch as $subscriber ) {
 				$this->notify( $subscriber, $product );

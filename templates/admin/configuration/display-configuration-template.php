@@ -77,10 +77,12 @@ if ( ! class_exists( 'DDWCWL_Display_Configuration_Template' ) ) {
 						DDWCWL_Admin_Dashboard::ddwcwl_get_upgrade_args(
 							'extra-fields',
 							esc_html__( 'Know how many units to reorder', 'devdiggers-waitlist-for-woocommerce' ),
-							esc_html__( 'Pro asks customers how many units they want and, if you like, their phone number for SMS tools.', 'devdiggers-waitlist-for-woocommerce' ),
+							esc_html__( 'Pro asks customers how many units they want and, if you like, their phone number for SMS tools, and tells them when stock is expected.', 'devdiggers-waitlist-for-woocommerce' ),
 							[
 								esc_html__( '"Units wanted" totals on the Products screen', 'devdiggers-waitlist-for-woocommerce' ),
 								esc_html__( 'Optional or required phone field', 'devdiggers-waitlist-for-woocommerce' ),
+								esc_html__( 'Expected restock date and note per product or variation', 'devdiggers-waitlist-for-woocommerce' ),
+								esc_html__( 'Card or Minimal form style', 'devdiggers-waitlist-for-woocommerce' ),
 							]
 						)
 					),
@@ -93,7 +95,6 @@ if ( ! class_exists( 'DDWCWL_Display_Configuration_Template' ) ) {
 					'fields' => [
 						$this->checkbox( 'show_subscriber_count', esc_html__( 'Waiting Count', 'devdiggers-waitlist-for-woocommerce' ), esc_html__( 'Show how many people are waiting', 'devdiggers-waitlist-for-woocommerce' ), esc_html__( 'Displays "12 people are waiting for this product." Hidden while nobody is waiting.', 'devdiggers-waitlist-for-woocommerce' ) ),
 						$this->checkbox( 'show_queue_position', esc_html__( 'Place in Line', 'devdiggers-waitlist-for-woocommerce' ), esc_html__( 'Tell customers their place in line after they join', 'devdiggers-waitlist-for-woocommerce' ), esc_html__( 'Customers are emailed first come first served, so their number shows they are not forgotten.', 'devdiggers-waitlist-for-woocommerce' ) ),
-						ddfw_locked_field( $this->checkbox( 'show_restock_date', esc_html__( 'Restock Date', 'devdiggers-waitlist-for-woocommerce' ), esc_html__( 'Show the expected restock date and note', 'devdiggers-waitlist-for-woocommerce' ), esc_html__( 'Set a date and a short note per product or variation. Past dates are hidden automatically.', 'devdiggers-waitlist-for-woocommerce' ) ), 'ddwcwl' ),
 					],
 				],
 				[
@@ -102,7 +103,6 @@ if ( ! class_exists( 'DDWCWL_Display_Configuration_Template' ) ) {
 						'description' => esc_html__( 'Every form has invisible spam protection. Add these for GDPR stores or if you see fake signups.', 'devdiggers-waitlist-for-woocommerce' ),
 					],
 					'fields' => [
-						ddfw_locked_field( $this->checkbox( 'double_optin', esc_html__( 'Double Opt-in', 'devdiggers-waitlist-for-woocommerce' ), esc_html__( 'Guests confirm their email before joining', 'devdiggers-waitlist-for-woocommerce' ), esc_html__( 'Stops mistyped and fake emails. Logged-in customers skip this step.', 'devdiggers-waitlist-for-woocommerce' ) ), 'ddwcwl' ),
 						$this->checkbox( 'privacy_consent', esc_html__( 'Consent Checkbox', 'devdiggers-waitlist-for-woocommerce' ), esc_html__( 'Require a consent checkbox to join', 'devdiggers-waitlist-for-woocommerce' ), esc_html__( 'Customers must tick the box below the form before they can join. Recommended for stores selling in the EU and UK.', 'devdiggers-waitlist-for-woocommerce' ) ),
 						[
 							'type'        => 'textarea',
@@ -119,20 +119,6 @@ if ( ! class_exists( 'DDWCWL_Display_Configuration_Template' ) ) {
 						'description' => esc_html__( 'The form adapts to your theme colors. Pick a button color to match your brand.', 'devdiggers-waitlist-for-woocommerce' ),
 					],
 					'fields' => [
-						ddfw_locked_field(
-							[
-								'type'        => 'select',
-								'label'       => esc_html__( 'Form Style', 'devdiggers-waitlist-for-woocommerce' ),
-								'description' => esc_html__( 'Card adds a soft background and border. Minimal blends into the product summary.', 'devdiggers-waitlist-for-woocommerce' ),
-								'id'          => 'form-style',
-								'value'       => 'card',
-								'options'     => [
-									'card'    => esc_html__( 'Card', 'devdiggers-waitlist-for-woocommerce' ),
-									'minimal' => esc_html__( 'Minimal', 'devdiggers-waitlist-for-woocommerce' ),
-								],
-							],
-							'ddwcwl'
-						),
 						$this->checkbox( 'show_form_icon', esc_html__( 'Header Icon', 'devdiggers-waitlist-for-woocommerce' ), esc_html__( 'Show the bell icon next to the title', 'devdiggers-waitlist-for-woocommerce' ), esc_html__( 'A thin line icon drawn in your button color.', 'devdiggers-waitlist-for-woocommerce' ) ),
 						[
 							'type'        => 'colorpicker',
