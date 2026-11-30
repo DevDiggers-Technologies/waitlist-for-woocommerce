@@ -451,9 +451,6 @@ if ( ! class_exists( 'DDFW_MCP' ) ) {
 				return;
 			}
 
-			// Shortest round-trip numbers in the JSON ( 13.95, not 13.949999999999999 ) on hosts with serialize_precision 17.
-			ini_set( 'serialize_precision', '-1' ); // phpcs:ignore WordPress.PHP.IniSet.Risky -- Only this request's JSON number format.
-
 			if ( defined( 'WP_MCP_VERSION' ) ) {
 				return;
 			}
@@ -666,8 +663,8 @@ if ( ! class_exists( 'DDFW_MCP' ) ) {
 				 */
 				$days = max( 1, (int) apply_filters( 'ddfw_mcp_log_days', self::LOG_DAYS ) );
 
-				// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- Own table; the name is the site prefix and a constant.
-				$wpdb->query( $wpdb->prepare( 'DELETE FROM ' . self::log_table() . ' WHERE time < %d', time() - $days * DAY_IN_SECONDS ) );
+				// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Own log table.
+				$wpdb->query( $wpdb->prepare( 'DELETE FROM %i WHERE time < %d', self::log_table(), time() - $days * DAY_IN_SECONDS ) );
 			}
 		}
 
@@ -738,8 +735,8 @@ if ( ! class_exists( 'DDFW_MCP' ) ) {
 			list( $where, $values ) = self::log_where( $filters );
 
 			// phpcs:disable WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber -- Own table; the WHERE is built from placeholders above.
-			$total = (int) $wpdb->get_var( $values ? $wpdb->prepare( "SELECT COUNT(*) FROM {$table} WHERE {$where}", $values ) : "SELECT COUNT(*) FROM {$table} WHERE {$where}" );
-			$rows  = $total ? $wpdb->get_results( $wpdb->prepare( "SELECT * FROM {$table} WHERE {$where} ORDER BY id DESC LIMIT %d OFFSET %d", array_merge( $values, [ $per_page, $offset ] ) ), ARRAY_A ) : [];
+			$total = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM %i WHERE {$where}", array_merge( [ $table ], $values ) ) );
+			$rows  = $total ? $wpdb->get_results( $wpdb->prepare( "SELECT * FROM %i WHERE {$where} ORDER BY id DESC LIMIT %d OFFSET %d", array_merge( [ $table ], $values, [ $per_page, $offset ] ) ), ARRAY_A ) : [];
 			// phpcs:enable
 
 			$entries = array_map(
@@ -781,10 +778,10 @@ if ( ! class_exists( 'DDFW_MCP' ) ) {
 
 			$table = self::log_table();
 
-			// phpcs:disable WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Own table.
+			// phpcs:disable WordPress.DB.DirectDatabaseQuery -- Own log table.
 			$apps = $user
-				? $wpdb->get_col( $wpdb->prepare( "SELECT DISTINCT client FROM {$table} WHERE client <> '' AND user_id = %d ORDER BY client LIMIT 50", $user ) )
-				: $wpdb->get_col( "SELECT DISTINCT client FROM {$table} WHERE client <> '' ORDER BY client LIMIT 50" );
+				? $wpdb->get_col( $wpdb->prepare( "SELECT DISTINCT client FROM %i WHERE client <> '' AND user_id = %d ORDER BY client LIMIT 50", $table, $user ) )
+				: $wpdb->get_col( $wpdb->prepare( "SELECT DISTINCT client FROM %i WHERE client <> '' ORDER BY client LIMIT 50", $table ) );
 			// phpcs:enable
 
 			return array_map( 'strval', (array) $apps );
@@ -945,6 +942,16 @@ if ( ! class_exists( 'DDFW_MCP' ) ) {
 		}
 
 		/**
+		 * Sanitize one value of a tool's JSON input: text is cleaned, other scalars pass through.
+		 *
+		 * @param mixed $value Value.
+		 * @return mixed
+		 */
+		public function sanitize_input_value( $value ) {
+			return is_string( $value ) ? sanitize_textarea_field( $value ) : $value;
+		}
+
+		/**
 		 * Playground: run a tool as the current user and return what an assistant would get.
 		 *
 		 * @return void
@@ -954,8 +961,11 @@ if ( ! class_exists( 'DDFW_MCP' ) ) {
 
 			// phpcs:disable WordPress.Security.NonceVerification.Missing -- Verified in verify_request().
 			$name  = isset( $_POST['ability'] ) ? sanitize_text_field( wp_unslash( $_POST['ability'] ) ) : '';
-			$input = isset( $_POST['input'] ) ? json_decode( wp_unslash( $_POST['input'] ), true ) : null; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- JSON, validated by the ability's input schema.
+			$input = isset( $_POST['input'] ) ? json_decode( sanitize_textarea_field( wp_unslash( $_POST['input'] ) ), true ) : null;
 			// phpcs:enable
+
+			// Every text value is sanitized; numbers, booleans and nulls keep their type for the ability's input schema.
+			$input = is_array( $input ) ? map_deep( $input, [ $this, 'sanitize_input_value' ] ) : [];
 
 			$ability = self::abilities_available() ? wp_get_ability( $name ) : null;
 
@@ -980,7 +990,7 @@ if ( ! class_exists( 'DDFW_MCP' ) ) {
 
 			$start = microtime( true );
 			// An empty call is [] over MCP too.
-			$result = $ability->execute( is_array( $input ) ? $input : [] );
+			$result = $ability->execute( $input );
 			$time   = (int) round( ( microtime( true ) - $start ) * 1000 );
 
 			if ( is_wp_error( $result ) ) {
@@ -1016,8 +1026,8 @@ if ( ! class_exists( 'DDFW_MCP' ) ) {
 			global $wpdb;
 
 			self::install_log();
-			// phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.NotPrepared -- Own table, no input.
-			$wpdb->query( 'DELETE FROM ' . self::log_table() );
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Own log table, no input.
+			$wpdb->query( $wpdb->prepare( 'DELETE FROM %i', self::log_table() ) );
 			wp_send_json_success();
 		}
 	}

@@ -17,7 +17,7 @@ A back in stock waitlist for WooCommerce. Shoppers join from sold out products (
 - Guests or logged in customers, optional login requirement, backorder support, product and category exclusions.
 - Waiting count and place in line on the form.
 - Consent checkbox, honeypot spam protection, one click unsubscribe, WordPress personal data export and erase.
-- Automatic restock emails on any stock change, sent in background batches of 50 through Action Scheduler.
+- Automatic restock emails on any stock change, sent in background batches (50 by default, adjustable) through Action Scheduler.
 - Editable Back in Stock, Signup Confirmation and Admin Alert emails with preview and test send.
 - Dashboard, Subscribers and Products screens, a Waitlist column on the Products list, and a My Account page.
 
@@ -79,7 +79,7 @@ First release.
 - Waitlist form on out of stock simple products and each sold out variation, in classic and block themes.
 - Guest and logged in signups, with optional login requirement, backorder support and product or category exclusions.
 - Waiting count before joining and place in line after joining.
-- Automatic back in stock emails, sent oldest signup first in background batches of 50.
+- Automatic back in stock emails, sent oldest signup first in background batches, with an adjustable batch size.
 - Editable Back in Stock, Signup Confirmation and Admin Alert emails with preview and test send.
 - Consent checkbox, invisible spam protection, one click unsubscribe, and WordPress personal data export and erase.
 - Dashboard, Subscribers and Products screens, a Waitlist column on the Products list and a My Waiting List page in My Account.

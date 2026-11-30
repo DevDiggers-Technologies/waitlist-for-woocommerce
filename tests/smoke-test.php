@@ -90,6 +90,34 @@ $check( 'notified' === $row_a->status, 'restock notifies waiting customers' );
 $check( 2 === count( $sent ) && false !== strpos( $sent[0][1], 'back in stock' ), 'two back-in-stock emails sent' );
 $check( ! DDWCWL_Products_Helper::is_eligible( wc_get_product( $id ) ), 'in stock product no longer eligible' );
 
+// Emails per Batch: the setting decides how many customers one background batch emails.
+$batch_product = new WC_Product_Simple();
+$batch_product->set_name( 'Waitlist batch product' );
+$batch_product->set_regular_price( '10' );
+$batch_product->set_manage_stock( true );
+$batch_product->set_stock_quantity( 0 );
+$batch_product->set_status( 'publish' );
+$batch_product->save();
+$batch_id = $batch_product->get_id();
+
+foreach ( [ 'b1@example.com', 'b2@example.com', 'b3@example.com' ] as $email ) {
+	$helper->add( $batch_id, $email, 0 );
+}
+
+$ddwcwl_waiting_list['batch_size'] = 2;
+$batch_product->set_stock_quantity( 5 );
+$batch_product->set_stock_status( 'instock' );
+$batch_product->save();
+as_unschedule_all_actions( DDWCWL_Notifier::BATCH_HOOK, [ 'product_id' => $batch_id ], 'ddwcwl' );
+( new DDWCWL_Notifier() )->process_batch( $batch_id );
+$check( 1 === $helper->count_waiting( $batch_id ), 'Emails per Batch of 2 emails two of three customers in one batch' );
+as_unschedule_all_actions( DDWCWL_Notifier::BATCH_HOOK, [ 'product_id' => $batch_id ], 'ddwcwl' );
+$ddwcwl_waiting_list['batch_size'] = 50;
+
+$admin = new DDWCWaitingList\Includes\Admin\DDWCWL_Admin_Functions();
+$check( 50 === $admin->ddwcwl_sanitize_batch_size( '' ) && 500 === $admin->ddwcwl_sanitize_batch_size( '9000' ) && 7 === $admin->ddwcwl_sanitize_batch_size( '7' ), 'Emails per Batch is saved as 1 to 500, 50 when empty' );
+wp_delete_post( $batch_id, true );
+
 $_GET = [ 'ddwcwl_action' => 'unsubscribe', 'ddwcwl_token' => $row_a->token ];
 $check( $helper->unsubscribe( $helper->get_by_token( $row_a->token ) ), 'unsubscribe token resolves and unsubscribes' );
 $_GET = [];

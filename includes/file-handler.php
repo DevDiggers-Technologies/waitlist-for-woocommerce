@@ -96,6 +96,7 @@ if ( ! class_exists( 'DDWCWL_File_Handler' ) ) {
 				'privacy_consent_text'            => esc_html__( 'I agree to receive an email when this product is back in stock.', 'devdiggers-waitlist-for-woocommerce' ),
 				// Restock.
 				'mail_automatically'              => 'yes',
+				'batch_size'                      => 50,
 				// Emails.
 				'email_button_text'               => esc_html__( 'Shop Now', 'devdiggers-waitlist-for-woocommerce' ),
 				'email_button_color'              => '#0256ff',

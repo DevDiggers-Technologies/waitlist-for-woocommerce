@@ -5,7 +5,7 @@ msgstr ""
 "Project-Id-Version: DevDiggers Waitlist for WooCommerce 1.0.0\n"
 "Report-Msgid-Bugs-To: "
 "https://wordpress.org/support/plugin/devdiggers-waitlist-for-woocommerce\n"
-"POT-Creation-Date: 2026-11-26 06:41:15+00:00\n"
+"POT-Creation-Date: 2026-11-30 09:53:45+00:00\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -79,8 +79,8 @@ msgstr ""
 msgid "Unsubscribed"
 msgstr ""
 
-#: includes/admin/admin-functions.php:178
-#: includes/admin/admin-functions.php:183 includes/admin/setup-wizard.php:33
+#: includes/admin/admin-functions.php:237
+#: includes/admin/admin-functions.php:242 includes/admin/setup-wizard.php:33
 #: includes/admin-dashboard.php:138 includes/admin-dashboard.php:139
 #: includes/admin-dashboard.php:141
 #: includes/integrations/mcp-integration.php:66
@@ -88,33 +88,33 @@ msgstr ""
 msgid "Waitlist"
 msgstr ""
 
-#: includes/admin/admin-functions.php:261
+#: includes/admin/admin-functions.php:320
 msgid "You do not have permission to manage the waiting list."
 msgstr ""
 
-#: includes/admin/admin-functions.php:399
+#: includes/admin/admin-functions.php:458
 msgid "You do not have permission to preview emails."
 msgstr ""
 
-#: includes/admin/admin-functions.php:409
+#: includes/admin/admin-functions.php:468
 msgid "Add at least one product to preview waiting list emails."
 msgstr ""
 
-#: includes/admin/admin-functions.php:424
+#: includes/admin/admin-functions.php:483
 msgid "You do not have permission to send test emails."
 msgstr ""
 
-#: includes/admin/admin-functions.php:435
+#: includes/admin/admin-functions.php:494
 msgid "Enter a valid email address."
 msgstr ""
 
-#: includes/admin/admin-functions.php:439
+#: includes/admin/admin-functions.php:498
 msgid ""
 "The mail server did not accept the email. Check your SMTP settings, then "
 "try again."
 msgstr ""
 
-#: includes/admin/admin-functions.php:443
+#: includes/admin/admin-functions.php:502
 #. translators: %s: recipient email.
 msgid "Test email sent to %s."
 msgstr ""
@@ -182,7 +182,7 @@ msgid "Join Button Text"
 msgstr ""
 
 #: includes/admin/setup-wizard.php:112
-#: templates/admin/configuration/restock-configuration-template.php:43
+#: templates/admin/configuration/restock-configuration-template.php:29
 msgid "Restock Emails"
 msgstr ""
 
@@ -203,17 +203,17 @@ msgid "Social Proof"
 msgstr ""
 
 #: includes/admin/setup-wizard.php:137
-#: templates/admin/configuration/display-configuration-template.php:94
+#: templates/admin/configuration/display-configuration-template.php:96
 msgid "Show how many people are waiting"
 msgstr ""
 
 #: includes/admin/setup-wizard.php:143
-#: templates/admin/configuration/display-configuration-template.php:95
+#: templates/admin/configuration/display-configuration-template.php:97
 msgid "Place in Line"
 msgstr ""
 
 #: includes/admin/setup-wizard.php:144
-#: templates/admin/configuration/display-configuration-template.php:95
+#: templates/admin/configuration/display-configuration-template.php:97
 msgid "Tell customers their place in line after they join"
 msgstr ""
 
@@ -278,7 +278,7 @@ msgstr ""
 msgid "Shortcodes"
 msgstr ""
 
-#: includes/admin-dashboard.php:152 includes/admin-dashboard.php:421
+#: includes/admin-dashboard.php:152 includes/admin-dashboard.php:425
 msgid "Subscribers"
 msgstr ""
 
@@ -484,93 +484,89 @@ msgid ""
 "in stock."
 msgstr ""
 
-#: includes/admin-dashboard.php:422
+#: includes/admin-dashboard.php:426
 msgid "Add Subscriber"
 msgstr ""
 
-#: includes/admin-dashboard.php:423
-msgid "Import CSV"
+#: includes/admin-dashboard.php:427
+msgid "CSV Import & Export in Pro"
 msgstr ""
 
-#: includes/admin-dashboard.php:424
-msgid "Export CSV"
-msgstr ""
-
-#: includes/admin-dashboard.php:433
+#: includes/admin-dashboard.php:436
 msgid "Email"
 msgstr ""
 
-#: includes/admin-dashboard.php:434
+#: includes/admin-dashboard.php:437
 msgid "customer@example.com"
 msgstr ""
 
-#: includes/admin-dashboard.php:435 includes/common/common-functions.php:195
+#: includes/admin-dashboard.php:438 includes/common/common-functions.php:195
 #: templates/admin/products/products-list-template.php:77
 #: templates/admin/subscribers/subscribers-list-template.php:109
 msgid "Product"
 msgstr ""
 
-#: includes/admin-dashboard.php:436
+#: includes/admin-dashboard.php:439
 msgid "Search for a product or variation"
 msgstr ""
 
-#: includes/admin-dashboard.php:437
+#: includes/admin-dashboard.php:440
 msgid "Add to Waiting List"
 msgstr ""
 
-#: includes/admin-dashboard.php:452
+#: includes/admin-dashboard.php:455
 #: templates/front/myaccount/waiting-list-template.php:83
 msgid "Search"
 msgstr ""
 
-#: includes/admin-dashboard.php:468
+#: includes/admin-dashboard.php:471
 msgid "Products With Waiting Customers"
 msgstr ""
 
-#: includes/admin-dashboard.php:478
+#: includes/admin-dashboard.php:481
 msgid "Search Products"
 msgstr ""
 
-#: includes/admin-dashboard.php:498
+#: includes/admin-dashboard.php:501
 msgid "Subscribers per page"
 msgstr ""
 
-#: includes/admin-dashboard.php:507
+#: includes/admin-dashboard.php:510
 msgid "Products per page"
 msgstr ""
 
-#: includes/admin-dashboard.php:548
+#: includes/admin-dashboard.php:551
 msgid "Delete the selected waiting list entries? This cannot be undone."
 msgstr ""
 
-#: includes/admin-dashboard.php:549
+#: includes/admin-dashboard.php:552
 msgid "Email the selected customers now?"
 msgstr ""
 
-#: includes/admin-dashboard.php:552
+#: includes/admin-dashboard.php:555
 msgid "Email preview"
 msgstr ""
 
-#: includes/admin-dashboard.php:553
+#: includes/admin-dashboard.php:556
 msgid "Close"
 msgstr ""
 
-#: includes/admin-dashboard.php:554
+#: includes/admin-dashboard.php:557
 msgid "Sending..."
 msgstr ""
 
-#: includes/admin-dashboard.php:555 includes/front/front-functions.php:256
+#: includes/admin-dashboard.php:558 includes/front/front-functions.php:256
 msgid "Something went wrong. Please try again."
 msgstr ""
 
-#: includes/admin-dashboard.php:574
+#: includes/admin-dashboard.php:577
 #. translators: 1: plugin name, 2: five-star rating link.
 msgid ""
 "Thank you for using %1$s. If you like it, please leave us a %2$s rating. It "
 "means a lot to us!"
 msgstr ""
 
-#: includes/admin-dashboard.php:576
+#: includes/admin-dashboard.php:579
 msgid "five star"
 msgstr ""
 
@@ -595,7 +591,7 @@ msgid ""
 msgstr ""
 
 #: includes/emails/admin-new-subscriber-email.php:50
-#: templates/admin/products/products-list-template.php:159
+#: templates/admin/products/products-list-template.php:158
 msgid "View subscribers"
 msgstr ""
 
@@ -669,7 +665,7 @@ msgstr ""
 msgid "Leave waiting list"
 msgstr ""
 
-#: includes/file-handler.php:81 includes/file-handler.php:124
+#: includes/file-handler.php:81 includes/file-handler.php:125
 #: includes/front/front-functions.php:257
 msgid "You are on the list"
 msgstr ""
@@ -683,62 +679,62 @@ msgstr ""
 msgid "I agree to receive an email when this product is back in stock."
 msgstr ""
 
-#: includes/file-handler.php:100
+#: includes/file-handler.php:101
 msgid "Shop Now"
 msgstr ""
 
-#: includes/file-handler.php:117
+#: includes/file-handler.php:118
 msgid "Good news! {product_name} is back in stock"
 msgstr ""
 
-#: includes/file-handler.php:118
+#: includes/file-handler.php:119
 msgid "It is back in stock"
 msgstr ""
 
-#: includes/file-handler.php:119 includes/file-handler.php:125
+#: includes/file-handler.php:120 includes/file-handler.php:126
 msgid "Hi {customer_name},"
 msgstr ""
 
-#: includes/file-handler.php:119
+#: includes/file-handler.php:120
 msgid ""
 "Great news! {product_name} is back in stock and ready to order. You asked "
 "us to let you know, so you are among the first to hear."
 msgstr ""
 
-#: includes/file-handler.php:119
+#: includes/file-handler.php:120
 msgid ""
 "Stock is limited and other customers are waiting too, so grab yours before "
 "it sells out again."
 msgstr ""
 
-#: includes/file-handler.php:119
+#: includes/file-handler.php:120
 msgid "Thanks for waiting,"
 msgstr ""
 
-#: includes/file-handler.php:123
+#: includes/file-handler.php:124
 msgid "You are on the waiting list for {product_name}"
 msgstr ""
 
-#: includes/file-handler.php:125
+#: includes/file-handler.php:126
 msgid ""
 "Thanks for your interest in {product_name}. You are number {queue_position} "
 "in line, and we will email you as soon as it is back in stock. No need to "
 "keep checking."
 msgstr ""
 
-#: includes/file-handler.php:125
+#: includes/file-handler.php:126
 msgid "Thank you,"
 msgstr ""
 
-#: includes/file-handler.php:130
+#: includes/file-handler.php:131
 msgid "[{site_title}] New waiting list signup for {product_name}"
 msgstr ""
 
-#: includes/file-handler.php:131
+#: includes/file-handler.php:132
 msgid "New waiting list signup"
 msgstr ""
 
-#: includes/file-handler.php:132
+#: includes/file-handler.php:133
 msgid ""
 "{customer_email} joined the waiting list for {product_name}. "
 "{waiting_count} customers are now waiting for this product."
@@ -1163,7 +1159,7 @@ msgstr ""
 #: templates/admin/configuration/display-configuration-template.php:80
 msgid ""
 "Pro asks customers how many units they want and, if you like, their phone "
-"number for SMS tools."
+"number for SMS tools, and tells them when stock is expected."
 msgstr ""
 
 #: templates/admin/configuration/display-configuration-template.php:82
@@ -1174,64 +1170,46 @@ msgstr ""
 msgid "Optional or required phone field"
 msgstr ""
 
-#: templates/admin/configuration/display-configuration-template.php:90
+#: templates/admin/configuration/display-configuration-template.php:84
+msgid "Expected restock date and note per product or variation"
+msgstr ""
+
+#: templates/admin/configuration/display-configuration-template.php:85
+msgid "Card or Minimal form style"
+msgstr ""
+
+#: templates/admin/configuration/display-configuration-template.php:92
 msgid "Social Proof & Expectations"
 msgstr ""
 
-#: templates/admin/configuration/display-configuration-template.php:91
+#: templates/admin/configuration/display-configuration-template.php:93
 msgid "Show demand and set expectations. Both build urgency and trust."
 msgstr ""
 
-#: templates/admin/configuration/display-configuration-template.php:94
+#: templates/admin/configuration/display-configuration-template.php:96
 msgid "Waiting Count"
 msgstr ""
 
-#: templates/admin/configuration/display-configuration-template.php:94
+#: templates/admin/configuration/display-configuration-template.php:96
 msgid ""
 "Displays \"12 people are waiting for this product.\" Hidden while nobody is "
 "waiting."
 msgstr ""
 
-#: templates/admin/configuration/display-configuration-template.php:95
+#: templates/admin/configuration/display-configuration-template.php:97
 msgid ""
 "Customers are emailed first come first served, so their number shows they "
 "are not forgotten."
 msgstr ""
 
-#: templates/admin/configuration/display-configuration-template.php:96
-msgid "Restock Date"
-msgstr ""
-
-#: templates/admin/configuration/display-configuration-template.php:96
-msgid "Show the expected restock date and note"
-msgstr ""
-
-#: templates/admin/configuration/display-configuration-template.php:96
-msgid ""
-"Set a date and a short note per product or variation. Past dates are hidden "
-"automatically."
-msgstr ""
-
-#: templates/admin/configuration/display-configuration-template.php:101
+#: templates/admin/configuration/display-configuration-template.php:102
 msgid "Privacy & Spam Protection"
 msgstr ""
 
-#: templates/admin/configuration/display-configuration-template.php:102
+#: templates/admin/configuration/display-configuration-template.php:103
 msgid ""
 "Every form has invisible spam protection. Add these for GDPR stores or if "
 "you see fake signups."
-msgstr ""
-
-#: templates/admin/configuration/display-configuration-template.php:105
-msgid "Double Opt-in"
-msgstr ""
-
-#: templates/admin/configuration/display-configuration-template.php:105
-msgid "Guests confirm their email before joining"
-msgstr ""
-
-#: templates/admin/configuration/display-configuration-template.php:105
-msgid "Stops mistyped and fake emails. Logged-in customers skip this step."
 msgstr ""
 
 #: templates/admin/configuration/display-configuration-template.php:106
@@ -1262,93 +1240,75 @@ msgid ""
 "brand."
 msgstr ""
 
-#: templates/admin/configuration/display-configuration-template.php:125
-msgid "Form Style"
-msgstr ""
-
-#: templates/admin/configuration/display-configuration-template.php:126
-msgid ""
-"Card adds a soft background and border. Minimal blends into the product "
-"summary."
-msgstr ""
-
-#: templates/admin/configuration/display-configuration-template.php:130
-msgid "Card"
-msgstr ""
-
-#: templates/admin/configuration/display-configuration-template.php:131
-msgid "Minimal"
-msgstr ""
-
-#: templates/admin/configuration/display-configuration-template.php:136
+#: templates/admin/configuration/display-configuration-template.php:122
 msgid "Header Icon"
 msgstr ""
 
-#: templates/admin/configuration/display-configuration-template.php:136
+#: templates/admin/configuration/display-configuration-template.php:122
 msgid "Show the bell icon next to the title"
 msgstr ""
 
-#: templates/admin/configuration/display-configuration-template.php:136
+#: templates/admin/configuration/display-configuration-template.php:122
 msgid "A thin line icon drawn in your button color."
 msgstr ""
 
-#: templates/admin/configuration/display-configuration-template.php:139
+#: templates/admin/configuration/display-configuration-template.php:125
 msgid "Button Color"
 msgstr ""
 
-#: templates/admin/configuration/display-configuration-template.php:140
+#: templates/admin/configuration/display-configuration-template.php:126
 msgid "Background of the Notify Me buttons."
 msgstr ""
 
-#: templates/admin/configuration/display-configuration-template.php:146
+#: templates/admin/configuration/display-configuration-template.php:132
 msgid "Button Text Color"
 msgstr ""
 
-#: templates/admin/configuration/display-configuration-template.php:147
+#: templates/admin/configuration/display-configuration-template.php:133
 msgid "Text and icon color on the Notify Me buttons."
 msgstr ""
 
-#: templates/admin/configuration/display-configuration-template.php:151
+#: templates/admin/configuration/display-configuration-template.php:137
 msgid "Custom Messages"
 msgstr ""
 
-#: templates/admin/configuration/display-configuration-template.php:151
+#: templates/admin/configuration/display-configuration-template.php:137
 msgid "Use your own style for form messages"
 msgstr ""
 
-#: templates/admin/configuration/display-configuration-template.php:151
+#: templates/admin/configuration/display-configuration-template.php:137
 msgid "Replaces the built-in success and error message style."
 msgstr ""
 
-#: templates/admin/configuration/display-configuration-template.php:154
+#: templates/admin/configuration/display-configuration-template.php:140
 msgid "Message Background"
 msgstr ""
 
-#: templates/admin/configuration/display-configuration-template.php:155
+#: templates/admin/configuration/display-configuration-template.php:141
 msgid "Background of success and error messages."
 msgstr ""
 
-#: templates/admin/configuration/display-configuration-template.php:161
+#: templates/admin/configuration/display-configuration-template.php:147
 msgid "Message Text Color"
 msgstr ""
 
-#: templates/admin/configuration/display-configuration-template.php:162
+#: templates/admin/configuration/display-configuration-template.php:148
 msgid "Text color of the messages."
 msgstr ""
 
-#: templates/admin/configuration/display-configuration-template.php:168
+#: templates/admin/configuration/display-configuration-template.php:154
 msgid "Message Font Size"
 msgstr ""
 
-#: templates/admin/configuration/display-configuration-template.php:169
+#: templates/admin/configuration/display-configuration-template.php:155
 msgid "A CSS size such as 16px or 1em."
 msgstr ""
 
-#: templates/admin/configuration/display-configuration-template.php:176
+#: templates/admin/configuration/display-configuration-template.php:162
 msgid "Message Corner Radius"
 msgstr ""
 
-#: templates/admin/configuration/display-configuration-template.php:177
+#: templates/admin/configuration/display-configuration-template.php:163
 msgid "A CSS size such as 6px."
 msgstr ""
 
@@ -1453,79 +1413,89 @@ msgstr ""
 msgid "Runs quietly in the background every hour"
 msgstr ""
 
-#: templates/admin/configuration/restock-configuration-template.php:44
+#: templates/admin/configuration/restock-configuration-template.php:30
 msgid ""
 "When stock returns, waiting customers are emailed in the background in "
-"batches of 50, first come first served. Works for every stock change: "
-"product edits, imports, the REST API, refunds and cancelled orders."
+"batches, first come first served. Works for every stock change: product "
+"edits, imports, the REST API, refunds and cancelled orders."
 msgstr ""
 
-#: templates/admin/configuration/restock-configuration-template.php:49
+#: templates/admin/configuration/restock-configuration-template.php:35
 msgid "Automatic Emails"
 msgstr ""
 
-#: templates/admin/configuration/restock-configuration-template.php:50
+#: templates/admin/configuration/restock-configuration-template.php:36
 msgid "Email waiting customers automatically when stock returns"
 msgstr ""
 
-#: templates/admin/configuration/restock-configuration-template.php:51
+#: templates/admin/configuration/restock-configuration-template.php:37
 msgid "Turn off to send restock emails yourself from the Products screen."
 msgstr ""
 
-#: templates/admin/configuration/restock-configuration-template.php:55
-msgid "Minimum Stock"
-msgstr ""
-
-#: templates/admin/configuration/restock-configuration-template.php:55
-msgid "Wait until at least this many units are available before emailing anyone."
-msgstr ""
-
-#: templates/admin/configuration/restock-configuration-template.php:56
-msgid "Customers per Unit"
-msgstr ""
-
-#: templates/admin/configuration/restock-configuration-template.php:56
-msgid ""
-"Email only this many customers for every unit that comes back, so 3 units "
-"never trigger 200 emails. The rest stay in line for the next restock."
-msgstr ""
-
-#: templates/admin/configuration/restock-configuration-template.php:57
+#: templates/admin/configuration/restock-configuration-template.php:43
 msgid "Emails per Batch"
 msgstr ""
 
-#: templates/admin/configuration/restock-configuration-template.php:57
-msgid "Tune the background batch size to your mail server limits."
+#: templates/admin/configuration/restock-configuration-template.php:44
+msgid ""
+"How many customers are emailed in each background batch. Lower it if your "
+"mail server limits how many emails you can send at once. Default: 50."
 msgstr ""
 
-#: templates/admin/configuration/restock-configuration-template.php:62
-msgid "Early Access Window"
+#: templates/admin/configuration/restock-configuration-template.php:57
+msgid "Smart Restock Rules"
+msgstr ""
+
+#: templates/admin/configuration/restock-configuration-template.php:58
+msgid "Decide how much stock should trigger emails."
 msgstr ""
 
 #: templates/admin/configuration/restock-configuration-template.php:63
+msgid "Match restock emails to the stock you actually have"
+msgstr ""
+
+#: templates/admin/configuration/restock-configuration-template.php:64
+msgid ""
+"Pro adds rules for when and how many customers to email, so 3 units never "
+"trigger 200 emails."
+msgstr ""
+
+#: templates/admin/configuration/restock-configuration-template.php:66
+msgid "Minimum stock level before anyone is emailed"
+msgstr ""
+
+#: templates/admin/configuration/restock-configuration-template.php:67
+msgid "Customers emailed per unit that comes back; the rest stay in line"
+msgstr ""
+
+#: templates/admin/configuration/restock-configuration-template.php:74
+msgid "Early Access Window"
+msgstr ""
+
+#: templates/admin/configuration/restock-configuration-template.php:75
 msgid "Reward the people who waited."
 msgstr ""
 
-#: templates/admin/configuration/restock-configuration-template.php:68
+#: templates/admin/configuration/restock-configuration-template.php:80
 msgid "Give your waiting list first dibs on every restock"
 msgstr ""
 
-#: templates/admin/configuration/restock-configuration-template.php:69
+#: templates/admin/configuration/restock-configuration-template.php:81
 msgid ""
 "Pro reserves the product for notified customers for the hours you choose. "
 "Everyone else can still join the waiting list, then the product opens to "
 "all automatically."
 msgstr ""
 
-#: templates/admin/configuration/restock-configuration-template.php:71
+#: templates/admin/configuration/restock-configuration-template.php:83
 msgid "Only customers who got the email can buy during the window"
 msgstr ""
 
-#: templates/admin/configuration/restock-configuration-template.php:72
+#: templates/admin/configuration/restock-configuration-template.php:84
 msgid "A clear \"Reserved until\" notice on the product page"
 msgstr ""
 
-#: templates/admin/configuration/restock-configuration-template.php:73
+#: templates/admin/configuration/restock-configuration-template.php:85
 msgid "Opens to everyone on its own when the window ends"
 msgstr ""
 
@@ -1702,7 +1672,7 @@ msgstr ""
 msgid "%s ago"
 msgstr ""
 
-#: templates/admin/dashboard/dashboard-template.php:302
+#: templates/admin/dashboard/dashboard-template.php:301
 msgid "Nothing here yet"
 msgstr ""
 
@@ -1833,73 +1803,69 @@ msgid "Stock"
 msgstr ""
 
 #: templates/admin/products/products-list-template.php:81
-msgid "Recovered Revenue"
-msgstr ""
-
-#: templates/admin/products/products-list-template.php:82
 msgid "Last Signup"
 msgstr ""
 
-#: templates/admin/products/products-list-template.php:106
+#: templates/admin/products/products-list-template.php:105
 msgid "Email all waiting customers"
 msgstr ""
 
-#: templates/admin/products/products-list-template.php:107
+#: templates/admin/products/products-list-template.php:106
 msgid "Clear waiting list"
 msgstr ""
 
-#: templates/admin/products/products-list-template.php:154
+#: templates/admin/products/products-list-template.php:153
 #: templates/admin/subscribers/subscribers-list-template.php:278
 msgid "Product deleted"
 msgstr ""
 
-#: templates/admin/products/products-list-template.php:160
+#: templates/admin/products/products-list-template.php:159
 msgid "Edit product"
 msgstr ""
 
-#: templates/admin/products/products-list-template.php:161
+#: templates/admin/products/products-list-template.php:160
 msgid "Email waiting customers"
 msgstr ""
 
-#: templates/admin/products/products-list-template.php:162
+#: templates/admin/products/products-list-template.php:161
 msgid "Clear list"
 msgstr ""
 
-#: templates/admin/products/products-list-template.php:188
+#: templates/admin/products/products-list-template.php:187
 #: templates/admin/subscribers/subscribers-list-template.php:282
 #: templates/front/myaccount/waiting-list-template.php:111
 msgid "In stock"
 msgstr ""
 
-#: templates/admin/products/products-list-template.php:189
+#: templates/admin/products/products-list-template.php:188
 #: templates/admin/subscribers/subscribers-list-template.php:283
 #: templates/front/myaccount/waiting-list-template.php:111
 msgid "Out of stock"
 msgstr ""
 
-#: templates/admin/products/products-list-template.php:225
+#: templates/admin/products/products-list-template.php:222
 msgid "No matching products"
 msgstr ""
 
-#: templates/admin/products/products-list-template.php:225
+#: templates/admin/products/products-list-template.php:222
 msgid "No demand yet"
 msgstr ""
 
-#: templates/admin/products/products-list-template.php:226
+#: templates/admin/products/products-list-template.php:223
 msgid "No product with a waiting list matches your search."
 msgstr ""
 
-#: templates/admin/products/products-list-template.php:226
+#: templates/admin/products/products-list-template.php:223
 msgid ""
 "Products show up here with their waiting customers as soon as someone joins "
 "a waiting list."
 msgstr ""
 
-#: templates/admin/products/products-list-template.php:236
+#: templates/admin/products/products-list-template.php:233
 msgid "Show all products"
 msgstr ""
 
-#: templates/admin/products/products-list-template.php:236
+#: templates/admin/products/products-list-template.php:233
 msgid "View sold out products"
 msgstr ""
 

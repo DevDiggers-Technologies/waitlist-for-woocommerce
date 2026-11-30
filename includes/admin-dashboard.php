@@ -415,13 +415,16 @@ if ( ! class_exists( 'DDWCWL_Admin_Dashboard' ) ) {
 			$list = new Admin\Subscribers\DDWCWL_Subscribers_List_Template();
 			$list->prepare_items();
 
-			// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only filters carried into the list form.
-			$filters = array_intersect_key( wp_unslash( $_GET ), array_flip( [ 'status', 'product_id' ] ) );
+			// phpcs:disable WordPress.Security.NonceVerification.Recommended -- Read-only filters carried into the list form.
+			$filters = [
+				'status'     => isset( $_GET['status'] ) ? sanitize_key( wp_unslash( $_GET['status'] ) ) : '',
+				'product_id' => isset( $_GET['product_id'] ) ? absint( $_GET['product_id'] ) : 0,
+			];
+			// phpcs:enable
 			?>
 			<h1 class="wp-heading-inline"><?php esc_html_e( 'Subscribers', 'devdiggers-waitlist-for-woocommerce' ); ?></h1>
 			<a href="#ddwcwl-add-subscriber" class="page-title-action button-primary button ddwcwl-toggle-add"><?php esc_html_e( 'Add Subscriber', 'devdiggers-waitlist-for-woocommerce' ); ?></a>
-			<span class="ddfw-upgrade-to-pro-tag-wrapper ddwcwl-locked-action"><button type="button" class="page-title-action button" disabled><?php esc_html_e( 'Import CSV', 'devdiggers-waitlist-for-woocommerce' ); ?></button><?php echo wp_kses_post( ddfw_get_pro_tag() ); ?></span>
-			<span class="ddfw-upgrade-to-pro-tag-wrapper ddwcwl-locked-action"><button type="button" class="page-title-action button" disabled><?php esc_html_e( 'Export CSV', 'devdiggers-waitlist-for-woocommerce' ); ?></button><?php echo wp_kses_post( ddfw_get_pro_tag() ); ?></span>
+			<a href="<?php echo esc_url( 'https://devdiggers.com/product/woocommerce-waitlist/' ); ?>" class="page-title-action button ddwcwl-pro-link" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'CSV Import & Export in Pro', 'devdiggers-waitlist-for-woocommerce' ); ?></a>
 			<hr class="wp-header-end" />
 
 			<?php $this->print_action_notice(); ?>
@@ -444,7 +447,7 @@ if ( ! class_exists( 'DDWCWL_Admin_Dashboard' ) ) {
 				<?php
 				foreach ( [ 'status', 'product_id' ] as $key ) {
 					if ( ! empty( $filters[ $key ] ) ) {
-						printf( '<input type="hidden" name="%1$s" value="%2$s" />', esc_attr( $key ), esc_attr( sanitize_text_field( $filters[ $key ] ) ) );
+						printf( '<input type="hidden" name="%1$s" value="%2$s" />', esc_attr( $key ), esc_attr( $filters[ $key ] ) );
 					}
 				}
 

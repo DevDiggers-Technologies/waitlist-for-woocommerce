@@ -278,7 +278,6 @@ if ( ! class_exists( 'DDWCWL_Dashboard_Template' ) ) {
 				$items[] = [
 					'title' => $row->email,
 					'meta'  => ( $product ? wp_strip_all_tags( $product->get_name() ) . ' · ' : '' ) . $ago,
-					'image' => get_avatar_url( $row->email, [ 'size' => 72 ] ),
 					'shape' => 'round',
 					'value' => '<mark class="ddwcwl-status ddwcwl-status-' . esc_attr( $row->status ) . '">' . esc_html( $labels[ $row->status ] ?? $row->status ) . '</mark>',
 				];
