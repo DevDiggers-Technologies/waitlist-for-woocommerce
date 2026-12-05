@@ -109,7 +109,62 @@ if ( ! class_exists( 'DDFW_Admin' ) ) {
 			) ) {
 				remove_all_actions( 'admin_notices' );
 				remove_all_actions( 'all_admin_notices' );
+				$this->remove_footer_notices();
 			}
+		}
+
+		/**
+		 * Some plugins print "delayed" notices in the footer and move them into the page with a script (every
+		 * WooCommerce extension built on the SkyVerge framework, e.g. WooCommerce Square's review prompt), so clearing
+		 * admin_notices misses them. Unhooks footer callbacks named after notices, except DevDiggers plugins' own.
+		 *
+		 * @return void
+		 */
+		protected function remove_footer_notices() {
+			global $wp_filter;
+
+			if ( empty( $wp_filter['admin_footer'] ) ) {
+				return;
+			}
+
+			foreach ( $wp_filter['admin_footer']->callbacks as $priority => $callbacks ) {
+				foreach ( $callbacks as $callback ) {
+					$function = $callback['function'];
+
+					if ( ! is_array( $function ) || ! is_string( $function[1] ) || false === stripos( $function[1], 'notice' ) || $this->is_devdiggers_class( $function[0] ) ) {
+						continue;
+					}
+
+					remove_action( 'admin_footer', $function, $priority );
+				}
+			}
+		}
+
+		/**
+		 * Whether a class comes from a DevDiggers plugin: every one ships the framework folder.
+		 *
+		 * @param object|string $class Object or class name.
+		 * @return bool
+		 */
+		protected function is_devdiggers_class( $class ) {
+			try {
+				$file = ( new \ReflectionClass( $class ) )->getFileName();
+			} catch ( \ReflectionException $e ) {
+				return false;
+			}
+
+			$plugins = wp_normalize_path( WP_PLUGIN_DIR ) . '/';
+			$file    = wp_normalize_path( (string) $file );
+
+			if ( 0 !== strpos( $file, $plugins ) ) {
+				return false;
+			}
+
+			$folder = strtok( substr( $file, strlen( $plugins ) ), '/' );
+			// The folder name, not a literal: the text domain build step rewrites every literal copy of it.
+			$framework = basename( DDFW_FILE );
+
+			return 0 === strpos( $folder, $framework ) || is_dir( $plugins . $folder . '/' . $framework );
 		}
 
 		/**
