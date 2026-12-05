@@ -171,18 +171,9 @@ No. Pro uses the same subscribers table and settings, so everything carries over
 
 Subscribers are stored in your WordPress database and emails go out through the WooCommerce mailer. The plugin has no licence checks, no update checks and no tracking. It connects to the outside services below only in the situations described, and none of them receives waitlist, order or customer data beyond what is listed.
 
-**1. Gravatar (avatar images)**
-
-* What it is: Gravatar, the avatar service run by Automattic, used through WordPress core's `get_avatar_url()`.
-* What it is used for: Showing the logged in administrator's own avatar in the plugin dashboard header. This is standard WordPress behaviour. Subscriber avatars are never loaded.
-* When data is sent: When the plugin dashboard is viewed and avatars are turned on under **Settings > Discussion**. Turning avatars off there stops the requests.
-* What data is sent: A hash of the administrator's email address inside the image URL, plus the usual details of the administrator's browser request, such as IP address and user agent.
-* Terms of Service: https://gravatar.com/tos
-* Privacy Policy: https://gravatar.com/privacy
-
 The bundled DevDiggers framework, which draws the admin screens, can connect to the two DevDiggers services below. Both are off until an administrator asks for them, and both run only inside the WordPress admin.
 
-**2. DevDiggers extensions list (opt in)**
+**1. DevDiggers extensions list (opt in)**
 
 * What it is: A read only API on devdiggers.com that returns the public list of DevDiggers extensions.
 * What it is used for: Showing the list on the **DevDiggers Plugins > Extensions** admin page.
@@ -190,7 +181,7 @@ The bundled DevDiggers framework, which draws the admin screens, can connect to 
 * What data is sent: A standard request from your server, which reveals its IP address and a "DevDiggers Framework" user agent. Once the list is shown, the administrator's browser also loads each extension's image from devdiggers.com. No personal data and no store data are sent.
 * Endpoint: https://devdiggers.com/wp-json/ddwcs/v1/plugins
 
-**3. DevDiggers newsletter (opt in)**
+**2. DevDiggers newsletter (opt in)**
 
 * What it is: A contact and newsletter endpoint on devdiggers.com.
 * What it is used for: Adding your email address to the DevDiggers newsletter, only if you choose to subscribe.

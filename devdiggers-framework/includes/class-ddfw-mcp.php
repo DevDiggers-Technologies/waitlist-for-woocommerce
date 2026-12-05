@@ -886,7 +886,11 @@ if ( ! class_exists( 'DDFW_MCP' ) ) {
 		 * @return void
 		 */
 		protected function verify_request( $manage = false ) {
-			if ( ! check_ajax_referer( 'ddfw-mcp', 'nonce', false ) || ! current_user_can( ddfw_get_menu_capability() ) || ( $manage && ! $this->can_manage() ) ) { // phpcs:ignore WordPress.WP.Capabilities.Undetermined -- Filtered capability.
+			if ( ! isset( $_POST['nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['nonce'] ) ), 'ddfw-mcp' ) ) {
+				wp_send_json_error( [ 'message' => esc_html__( 'You are not allowed to do this.', 'devdiggers-waitlist-for-woocommerce' ) ], 403 );
+			}
+
+			if ( ! current_user_can( ddfw_get_menu_capability() ) || ( $manage && ! $this->can_manage() ) ) { // phpcs:ignore WordPress.WP.Capabilities.Undetermined -- Filtered capability.
 				wp_send_json_error( [ 'message' => esc_html__( 'You are not allowed to do this.', 'devdiggers-waitlist-for-woocommerce' ) ], 403 );
 			}
 		}
@@ -986,6 +990,13 @@ if ( ! class_exists( 'DDFW_MCP' ) ) {
 						],
 					]
 				);
+			}
+
+			// The tool's own permission callback can need more than the hub capability.
+			$allowed = $ability->check_permissions( $input );
+
+			if ( true !== $allowed ) {
+				wp_send_json_error( [ 'message' => is_wp_error( $allowed ) ? $allowed->get_error_message() : esc_html__( 'You are not allowed to do this.', 'devdiggers-waitlist-for-woocommerce' ) ], 403 );
 			}
 
 			$start = microtime( true );
