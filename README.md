@@ -1,12 +1,14 @@
-# DevDiggers Waitlist for WooCommerce
+# Back in Stock Waitlist for WooCommerce
 
 | | |
 |---|---|
 | Version | 1.0.0 |
 | Requires | WordPress 6.9+, WooCommerce 8.0+, PHP 7.4+ |
-| Tested up to | WordPress 7.1, WooCommerce 11.2 |
+| Tested up to | WordPress 7.1, WooCommerce 11.3 |
 | License | GPLv3 or later |
 | Pro | https://devdiggers.com/product/woocommerce-waitlist/ |
+| Free Demo | https://demo.devdiggers.com/waitlist-for-woocommerce/ |
+| Pro Demo | https://demo.devdiggers.com/woocommerce-waitlist/ |
 | Docs | https://docs.devdiggers.com/woocommerce-waitlist/ |
 
 A back in stock waitlist for WooCommerce. Shoppers join from sold out products (simple or variable), see their place in line, and get an email when stock returns. Subscribers live in a custom table in your own database; emails go through the WooCommerce mailer.

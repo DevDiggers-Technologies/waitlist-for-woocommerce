@@ -1,32 +1,35 @@
-=== DevDiggers Waitlist for WooCommerce ===
+=== Back in Stock Waitlist for WooCommerce – Notify Me, Restock Alerts & Place in Line ===
 Contributors: devdiggers
 Plugin URI: https://devdiggers.com/product/woocommerce-waitlist/
 Author: DevDiggers
 Author URI: https://devdiggers.com/
-Tags: waitlist, back in stock, out of stock, stock notification, waiting list
+Tags: waitlist, back in stock, notify me, out of stock, restock notification
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
 WC requires at least: 8.0
-WC tested up to: 11.2
+WC tested up to: 11.3
 Stable tag: 1.0.0
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
-Back in stock waitlist for WooCommerce. Shoppers join from sold out products, see their place in line and get an email the moment stock returns.
+Back in stock waitlist for WooCommerce. Shoppers join from sold out products, see their place in line and get a restock email when stock returns.
 
 == Description ==
 
 A sold out product page is a dead end. The shopper leaves, forgets about you, and buys somewhere else when the item is available again. You never find out how many people wanted it.
 
-**DevDiggers Waitlist for WooCommerce** turns that page into a signup. A short "Notify me when it is back" form appears on every out of stock product, simple or variable. Shoppers leave their email, see how many people are waiting and their own place in line, and get a back in stock email as soon as you restock. You see exactly which products people are waiting for, so you know what to reorder first.
+Back in Stock Waitlist for WooCommerce is a free **[WooCommerce waitlist plugin](https://devdiggers.com/product/woocommerce-waitlist/)** that turns that page into a signup. A short "Notify me when it is back" form appears on every out of stock product, simple or variable. Shoppers leave their email, see how many people are waiting and their own place in line, and get a back in stock email as soon as you restock. You see exactly which products people are waiting for, so you know what to reorder first.
 
 Everything runs inside your store. Subscribers are saved in your WordPress database and emails go out through the WooCommerce mailer, so they match your other store emails. No account, no API key and no monthly fee.
 
 = Quick links =
 
+* [Free Demo](https://demo.devdiggers.com/waitlist-for-woocommerce/)
+* [Pro Demo](https://demo.devdiggers.com/woocommerce-waitlist/)
 * [Documentation](https://docs.devdiggers.com/woocommerce-waitlist/)
 * [Support](https://wordpress.org/support/plugin/devdiggers-waitlist-for-woocommerce/)
+* [Free vs Pro Comparison](https://devdiggers.com/product/woocommerce-waitlist/#free-vs-pro)
 * [Upgrade to Pro](https://devdiggers.com/product/woocommerce-waitlist/)
 
 = How the waitlist works =
@@ -85,25 +88,25 @@ Everything runs inside your store. Subscribers are saved in your WordPress datab
 * Only users who can manage the waitlist can use them.
 * Managed in DevDiggers Plugins > AI & MCP. Needs WordPress 6.9+ and the MCP Adapter, which WooCommerce 10.3+ bundles.
 
-= Pro features =
+= Free vs Pro =
 
-[Pro](https://devdiggers.com/product/woocommerce-waitlist/) adds the tools that turn more of those signups into orders. In the free plugin these show as clearly labelled Pro previews and do nothing.
+The free plugin covers the whole waitlist: signup form, place in line, restock emails, dashboard and AI assistants. [Pro](https://devdiggers.com/product/woocommerce-waitlist/) adds the tools that turn more of those signups into orders. In the free plugin these show as clearly labelled Pro previews and do nothing.
 
-=== Recover more sales ===
+=== Recover more sales (Pro) ===
 
 * **Unique restock coupons**: a single use discount in every back in stock email, locked to that customer and product.
 * **Early access window**: reserve the restocked product for people who waited, for the hours you choose.
 * **Reminder email**: a second nudge a few days later for customers who have not bought yet.
 * **Notify Me on shop pages**: a button on shop, category and block product grids that opens a quick signup window.
 
-=== Control restocks ===
+=== Control restocks (Pro) ===
 
 * **Smart restock rules**: a minimum stock level and a number of customers per unit that comes back.
 * **Expected restock date** and a note per product or variation, shown on the form.
 * **Extra fields**: units wanted and phone number.
 * **Double opt-in** for guests, with automatic cleanup of unconfirmed signups.
 
-=== Measure and connect ===
+=== Measure and connect (Pro) ===
 
 * **Recovered revenue analytics**: orders and revenue won back by restock emails, with a sent to clicked to purchased funnel.
 * **Email log** of every waitlist email with its delivery result.
@@ -111,9 +114,11 @@ Everything runs inside your store. Subscribers are saved in your WordPress datab
 * **Webhooks** for Zapier, Make, n8n or your CRM.
 * **Automatic data retention** cleanup.
 
+Upgrading keeps everything: Pro uses the same subscribers table and settings, so your waitlists carry over.
+
 == Installation ==
 
-1. In your WordPress admin go to **Plugins > Add New Plugin** and search for "DevDiggers Waitlist".
+1. In your WordPress admin go to **Plugins > Add New Plugin** and search for "Back in Stock Waitlist".
 2. Install and activate it. WooCommerce must be active.
 3. A short setup wizard opens. Pick your options or skip it.
 4. Settings live under **DevDiggers > Waitlist > Configuration**.
@@ -159,13 +164,14 @@ No. Pro uses the same subscribers table and settings, so everything carries over
 == Screenshots ==
 
 1. The waitlist form on a sold out product, with the waiting count.
-2. The confirmation with the shopper's place in line.
-3. The dashboard with signups, emails sent and the most wanted products.
+2. Each sold out variation gets its own waitlist form.
+3. The dashboard with customers waiting, signups, emails sent and the most wanted products.
 4. The Subscribers screen.
 5. The Products screen with one click restock emails.
 6. Editing the Back in Stock email, with preview and test send.
 7. Signup form settings.
 8. My Waiting List in My Account.
+9. General settings: require login, backorders and exclusions.
 
 == External services ==
 
@@ -193,7 +199,7 @@ Both DevDiggers services are provided by DevDiggers under its Terms and Conditio
 
 == Source code and build tools ==
 
-The admin and storefront JavaScript and CSS in `assets/` are compiled from the human readable source in the `src/` folder, which ships with the plugin. The full source, including the build configuration, is also published on GitHub:
+The admin and storefront JavaScript and CSS in `assets/` are compiled from the `src/` folder with webpack and Babel. The complete, human readable source code, including all build configuration, is published in our public GitHub repository:
 
 https://github.com/DevDiggers-Technologies/waitlist-for-woocommerce
 
@@ -227,4 +233,4 @@ Two third party libraries used by the admin screens ship unmodified under the MI
 == Upgrade Notice ==
 
 = 1.0.0 =
-First release of DevDiggers Waitlist for WooCommerce.
+First release of Back in Stock Waitlist for WooCommerce.
