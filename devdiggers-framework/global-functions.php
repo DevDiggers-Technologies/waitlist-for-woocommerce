@@ -439,3 +439,4 @@ if ( ! function_exists( 'ddfw_initial_avatar' ) ) {
 		<?php
 	}
 }
+
