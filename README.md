@@ -13,6 +13,8 @@
 
 A back in stock waitlist for WooCommerce. Shoppers join from sold out products (simple or variable), see their place in line, and get an email when stock returns. Subscribers live in a custom table in your own database; emails go through the WooCommerce mailer.
 
+[Watch the plugin video on YouTube](https://www.youtube.com/watch?v=yhOss43xpZg)
+
 ## Features
 
 - Signup form on out of stock products and variations, classic and block themes, plus a shortcode.

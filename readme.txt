@@ -9,7 +9,7 @@ Tested up to: 7.1
 Requires PHP: 7.4
 WC requires at least: 8.0
 WC tested up to: 11.3
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -22,6 +22,8 @@ A sold out product page is a dead end. The shopper leaves, forgets about you, an
 Back in Stock Waitlist for WooCommerce is a free **[WooCommerce waitlist plugin](https://devdiggers.com/product/woocommerce-waitlist/)** that turns that page into a signup. A short "Notify me when it is back" form appears on every out of stock product, simple or variable. Shoppers leave their email, see how many people are waiting and their own place in line, and get a back in stock email as soon as you restock. You see exactly which products people are waiting for, so you know what to reorder first.
 
 Everything runs inside your store. Subscribers are saved in your WordPress database and emails go out through the WooCommerce mailer, so they match your other store emails. No account, no API key and no monthly fee.
+
+https://www.youtube.com/watch?v=yhOss43xpZg
 
 = Quick links =
 
@@ -216,6 +218,11 @@ Two third party libraries used by the admin screens ship unmodified under the MI
 
 == Changelog ==
 
+= 1.0.1 - 2026-12-16 =
+* New: A Search button in the plugin header (or press Ctrl/Cmd + K) that finds waitlist subscribers, products and settings from any plugin screen.
+* Improved: Updated the DevDiggers framework to 1.3.1. Notices on the plugin screens are easier to read, and the Settings saved message no longer ends with a stray "Dismiss this notice."
+* Fixed: With a DevDiggers Pro plugin active on the same site, opening the Waitlist dashboard no longer sends you to a License tab this plugin does not have.
+
 = 1.0.0 =
 * New: Waitlist form on out of stock simple products and each sold out variation, in classic and block themes.
 * New: Guest and logged in signups, with optional login requirement, backorder support and product or category exclusions.
@@ -231,6 +238,9 @@ Two third party libraries used by the admin screens ship unmodified under the MI
 * New: Compatible with HPOS and the cart and checkout blocks.
 
 == Upgrade Notice ==
+
+= 1.0.1 =
+Adds header search and the DevDiggers framework 1.3.1. Recommended for all users.
 
 = 1.0.0 =
 First release of Back in Stock Waitlist for WooCommerce.
