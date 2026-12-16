@@ -142,6 +142,11 @@ if ( ! class_exists( 'DDWCWL_Admin_Dashboard' ) ) {
 					'upgrade_url'             => 'https://devdiggers.com/product/woocommerce-waitlist/',
 					'capability'              => DDWCWL_Admin_Functions::ddwcwl_get_capability(),
 					'screen_options_callback' => [ $this, 'ddwcwl_add_screen_options' ],
+					'search'                  => [
+						'placeholder' => esc_html__( 'Search waitlist subscribers, products and settings', 'devdiggers-waitlist-for-woocommerce' ),
+						'index'       => [ $this, 'ddwcwl_search_index' ],
+						'callback'    => [ $this, 'ddwcwl_search_find' ],
+					],
 					'menus'                   => [
 						'dashboard'     => [
 							'label'    => esc_html__( 'Dashboard', 'devdiggers-waitlist-for-woocommerce' ),
@@ -171,6 +176,105 @@ if ( ! class_exists( 'DDWCWL_Admin_Dashboard' ) ) {
 					],
 				]
 			);
+		}
+
+		/**
+		 * What the header search matches in the browser: subscribers by status.
+		 *
+		 * @return array Items for the framework search.
+		 */
+		public function ddwcwl_search_index() {
+			$list  = admin_url( 'admin.php?page=' . DDWCWL_DASHBOARD_PAGE . '&menu=subscribers' );
+			$items = [];
+
+			foreach ( \DDWCWaitingList\Helper\Subscribers\DDWCWL_Subscribers_Helper::get_status_labels() as $status => $label ) {
+				$items[] = [
+					'title'    => $label,
+					'url'      => add_query_arg( 'status', $status, $list ),
+					'group'    => __( 'Subscriber statuses', 'devdiggers-waitlist-for-woocommerce' ),
+					'meta'     => __( 'Subscribers', 'devdiggers-waitlist-for-woocommerce' ),
+					'keywords' => __( 'waitlist subscribers status filter', 'devdiggers-waitlist-for-woocommerce' ),
+				];
+			}
+
+			return $items;
+		}
+
+		/**
+		 * Live header search results: waitlist entries by email or product name, and the products people wait for.
+		 *
+		 * @param string $term What was typed.
+		 * @return array Groups for the framework search.
+		 */
+		public function ddwcwl_search_find( $term ) {
+			if ( ! current_user_can( DDWCWL_Admin_Functions::ddwcwl_get_capability() ) && ! current_user_can( 'manage_options' ) ) {
+				return [];
+			}
+
+			$limit       = \DevDiggers\Framework\Includes\DDFW_Search::LIMIT;
+			$helper      = new \DDWCWaitingList\Helper\Subscribers\DDWCWL_Subscribers_Helper();
+			$labels      = $helper::get_status_labels();
+			$list        = admin_url( 'admin.php?page=' . DDWCWL_DASHBOARD_PAGE . '&menu=subscribers' );
+			$subscribers = [];
+			$products    = [];
+
+			foreach ( $helper->query(
+				[
+					'search'   => $term,
+					'per_page' => $limit,
+				]
+			)['items'] as $row ) {
+				$product       = wc_get_product( $row->product_id );
+				$subscribers[] = [
+					'title' => $row->email,
+					'url'   => add_query_arg(
+						[
+							's'          => rawurlencode( $row->email ),
+							'product_id' => absint( $row->product_id ),
+						],
+						$list
+					),
+					'meta'  => implode(
+						' · ',
+						array_filter(
+							[
+								$product ? wp_strip_all_tags( $product->get_formatted_name() ) : __( 'Product deleted', 'devdiggers-waitlist-for-woocommerce' ),
+								$labels[ $row->status ] ?? $row->status,
+								mysql2date( get_option( 'date_format' ), $row->created_at ),
+							]
+						)
+					),
+				];
+			}
+
+			foreach ( $helper->get_product_summaries(
+				[
+					'search'   => $term,
+					'per_page' => $limit,
+				]
+			)['items'] as $row ) {
+				$product = wc_get_product( $row->product_id );
+
+				if ( $product ) {
+					$products[] = [
+						'title' => wp_strip_all_tags( $product->get_formatted_name() ),
+						'url'   => add_query_arg( 'product_id', absint( $row->product_id ), $list ),
+						/* translators: 1: number of customers waiting, 2: number of customers emailed */
+						'meta'  => sprintf( __( '%1$s waiting · %2$s notified', 'devdiggers-waitlist-for-woocommerce' ), number_format_i18n( $row->waiting ), number_format_i18n( $row->notified ) ),
+					];
+				}
+			}
+
+			return [
+				[
+					'label' => __( 'Waitlist subscribers', 'devdiggers-waitlist-for-woocommerce' ),
+					'items' => $subscribers,
+				],
+				[
+					'label' => __( 'Waitlisted products', 'devdiggers-waitlist-for-woocommerce' ),
+					'items' => $products,
+				],
+			];
 		}
 
 		/**

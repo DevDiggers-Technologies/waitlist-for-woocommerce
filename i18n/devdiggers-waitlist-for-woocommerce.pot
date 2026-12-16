@@ -2,10 +2,10 @@
 # This file is distributed under the GPLv3 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: DevDiggers Waitlist for WooCommerce 1.0.0\n"
+"Project-Id-Version: DevDiggers Waitlist for WooCommerce 1.0.1\n"
 "Report-Msgid-Bugs-To: "
 "https://wordpress.org/support/plugin/devdiggers-waitlist-for-woocommerce\n"
-"POT-Creation-Date: 2026-12-04 08:18:10+00:00\n"
+"POT-Creation-Date: 2026-12-16 11:05:34+00:00\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -36,11 +36,11 @@ msgstr ""
 msgid "DevDiggers Waitlist for WooCommerce"
 msgstr ""
 
-#: functions.php:138 includes/admin-dashboard.php:147
+#: functions.php:138 includes/admin-dashboard.php:152
 msgid "Dashboard"
 msgstr ""
 
-#: functions.php:140 includes/admin-dashboard.php:167
+#: functions.php:140 includes/admin-dashboard.php:172
 msgid "Configuration"
 msgstr ""
 
@@ -241,11 +241,11 @@ msgstr ""
 msgid "Admin Alert"
 msgstr ""
 
-#: includes/admin-dashboard.php:94 includes/admin-dashboard.php:261
+#: includes/admin-dashboard.php:94 includes/admin-dashboard.php:365
 msgid "Reminder"
 msgstr ""
 
-#: includes/admin-dashboard.php:99 includes/admin-dashboard.php:283
+#: includes/admin-dashboard.php:99 includes/admin-dashboard.php:387
 msgid "Email Confirmation"
 msgstr ""
 
@@ -254,7 +254,7 @@ msgstr ""
 msgid "Email Settings"
 msgstr ""
 
-#: includes/admin-dashboard.php:111 includes/admin-dashboard.php:239
+#: includes/admin-dashboard.php:111 includes/admin-dashboard.php:343
 msgid "Email Log"
 msgstr ""
 
@@ -266,11 +266,11 @@ msgstr ""
 msgid "Restock Rules"
 msgstr ""
 
-#: includes/admin-dashboard.php:120 includes/admin-dashboard.php:314
+#: includes/admin-dashboard.php:120 includes/admin-dashboard.php:418
 msgid "Coupons"
 msgstr ""
 
-#: includes/admin-dashboard.php:121 includes/admin-dashboard.php:336
+#: includes/admin-dashboard.php:121 includes/admin-dashboard.php:440
 msgid "Integrations"
 msgstr ""
 
@@ -278,295 +278,327 @@ msgstr ""
 msgid "Shortcodes"
 msgstr ""
 
-#: includes/admin-dashboard.php:152 includes/admin-dashboard.php:425
+#: includes/admin-dashboard.php:146
+msgid "Search waitlist subscribers, products and settings"
+msgstr ""
+
+#: includes/admin-dashboard.php:157 includes/admin-dashboard.php:195
+#: includes/admin-dashboard.php:529
 msgid "Subscribers"
 msgstr ""
 
-#: includes/admin-dashboard.php:157
+#: includes/admin-dashboard.php:162
 msgid "Products"
 msgstr ""
 
-#: includes/admin-dashboard.php:162
+#: includes/admin-dashboard.php:167
 msgid "Emails"
 msgstr ""
 
-#: includes/admin-dashboard.php:240
+#: includes/admin-dashboard.php:194
+msgid "Subscriber statuses"
+msgstr ""
+
+#: includes/admin-dashboard.php:196
+msgid "waitlist subscribers status filter"
+msgstr ""
+
+#: includes/admin-dashboard.php:241
+#: templates/admin/products/products-list-template.php:153
+#: templates/admin/subscribers/subscribers-list-template.php:278
+msgid "Product deleted"
+msgstr ""
+
+#: includes/admin-dashboard.php:263
+#. translators: 1: number of customers waiting, 2: number of customers emailed
+msgid "%1$s waiting · %2$s notified"
+msgstr ""
+
+#: includes/admin-dashboard.php:270
+msgid "Waitlist subscribers"
+msgstr ""
+
+#: includes/admin-dashboard.php:274
+msgid "Waitlisted products"
+msgstr ""
+
+#: includes/admin-dashboard.php:344
 msgid ""
 "Every waiting list email the store sent, so you can confirm a customer was "
 "emailed or spot mail server problems early."
 msgstr ""
 
-#: includes/admin-dashboard.php:243
+#: includes/admin-dashboard.php:347
 msgid "Prove every restock email went out"
 msgstr ""
 
-#: includes/admin-dashboard.php:244
+#: includes/admin-dashboard.php:348
 msgid ""
 "Pro records each waiting list email with its recipient, subject and "
 "delivery result, so a \"I never got the email\" ticket takes seconds to "
 "answer."
 msgstr ""
 
-#: includes/admin-dashboard.php:246
+#: includes/admin-dashboard.php:350
 msgid "Sent and failed emails, filterable by type"
 msgstr ""
 
-#: includes/admin-dashboard.php:247
+#: includes/admin-dashboard.php:351
 msgid "Search by customer email or subject"
 msgstr ""
 
-#: includes/admin-dashboard.php:248
+#: includes/admin-dashboard.php:352
 msgid "Automatic cleanup after the number of days you choose"
 msgstr ""
 
-#: includes/admin-dashboard.php:262
+#: includes/admin-dashboard.php:366
 msgid ""
 "A second nudge for customers who were told the product is back but have not "
 "bought yet."
 msgstr ""
 
-#: includes/admin-dashboard.php:265
+#: includes/admin-dashboard.php:369
 msgid "Win back customers who forgot to buy"
 msgstr ""
 
-#: includes/admin-dashboard.php:266
+#: includes/admin-dashboard.php:370
 msgid ""
 "Pro emails notified customers again a few days later while the product is "
 "still in stock, and stops the moment they order."
 msgstr ""
 
-#: includes/admin-dashboard.php:268
+#: includes/admin-dashboard.php:372
 msgid "Send after the number of days you choose"
 msgstr ""
 
-#: includes/admin-dashboard.php:269
+#: includes/admin-dashboard.php:373
 msgid "Skipped for customers who already bought or when stock ran out"
 msgstr ""
 
-#: includes/admin-dashboard.php:270
+#: includes/admin-dashboard.php:374
 msgid "Fully editable subject, heading and content"
 msgstr ""
 
-#: includes/admin-dashboard.php:284
+#: includes/admin-dashboard.php:388
 msgid "Ask guests to confirm their address before they join the waiting list."
 msgstr ""
 
-#: includes/admin-dashboard.php:287
+#: includes/admin-dashboard.php:391
 msgid "Keep your list clean with double opt-in"
 msgstr ""
 
-#: includes/admin-dashboard.php:288
+#: includes/admin-dashboard.php:392
 msgid ""
 "Pro sends guests a confirmation link and only saves their place once they "
 "click it, so mistyped and fake addresses never reach your list."
 msgstr ""
 
-#: includes/admin-dashboard.php:290
+#: includes/admin-dashboard.php:394
 msgid "Logged-in customers skip the step automatically"
 msgstr ""
 
-#: includes/admin-dashboard.php:291
+#: includes/admin-dashboard.php:395
 msgid "Unconfirmed signups removed after the days you set"
 msgstr ""
 
-#: includes/admin-dashboard.php:292
+#: includes/admin-dashboard.php:396
 msgid "Editable confirmation email"
 msgstr ""
 
-#: includes/admin-dashboard.php:315
+#: includes/admin-dashboard.php:419
 msgid "Thank customers for waiting with a discount that is theirs alone."
 msgstr ""
 
-#: includes/admin-dashboard.php:318
+#: includes/admin-dashboard.php:422
 msgid "Turn restock emails into orders with a unique coupon"
 msgstr ""
 
-#: includes/admin-dashboard.php:319
+#: includes/admin-dashboard.php:423
 msgid ""
 "Pro adds a single-use coupon to every back-in-stock email, locked to that "
 "customer and product, so it cannot be shared or reused."
 msgstr ""
 
-#: includes/admin-dashboard.php:321
+#: includes/admin-dashboard.php:425
 msgid "Percentage or fixed amount discount"
 msgstr ""
 
-#: includes/admin-dashboard.php:322
+#: includes/admin-dashboard.php:426
 msgid "Expires after the number of days you choose"
 msgstr ""
 
-#: includes/admin-dashboard.php:323
+#: includes/admin-dashboard.php:427
 msgid "Shown as a highlighted code in the email"
 msgstr ""
 
-#: includes/admin-dashboard.php:337
+#: includes/admin-dashboard.php:441
 msgid "Send waiting list events to the tools you already use."
 msgstr ""
 
-#: includes/admin-dashboard.php:340
+#: includes/admin-dashboard.php:444
 msgid "Sync every signup to Zapier, Make, n8n or your CRM"
 msgstr ""
 
-#: includes/admin-dashboard.php:341
+#: includes/admin-dashboard.php:445
 msgid ""
 "Pro posts a signed webhook each time a customer joins, is notified, buys or "
 "leaves, so your email and SMS tools stay in sync."
 msgstr ""
 
-#: includes/admin-dashboard.php:343
+#: includes/admin-dashboard.php:447
 msgid "Choose which events are sent"
 msgstr ""
 
-#: includes/admin-dashboard.php:344
+#: includes/admin-dashboard.php:448
 msgid "HMAC-SHA256 signature with your own secret"
 msgstr ""
 
-#: includes/admin-dashboard.php:345
+#: includes/admin-dashboard.php:449
 msgid "Customer, product and order details in every payload"
 msgstr ""
 
-#: includes/admin-dashboard.php:378
+#: includes/admin-dashboard.php:482
 #. translators: %d: number of subscribers.
 msgid "%d customer was emailed."
 msgid_plural "%d customers were emailed."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin-dashboard.php:380
+#: includes/admin-dashboard.php:484
 #. translators: %d: number of subscribers.
 msgid "%d subscriber moved back to waiting."
 msgid_plural "%d subscribers moved back to waiting."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin-dashboard.php:382
+#: includes/admin-dashboard.php:486
 #. translators: %d: number of subscribers.
 msgid "%d subscriber deleted."
 msgid_plural "%d subscribers deleted."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin-dashboard.php:384
+#: includes/admin-dashboard.php:488
 #. translators: %d: number of products.
 msgid "Restock emails queued for %d product. They are sent in the background."
 msgid_plural "Restock emails queued for %d products. They are sent in the background."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin-dashboard.php:386
+#: includes/admin-dashboard.php:490
 #. translators: %d: number of subscribers.
 msgid "%d waiting list entry removed."
 msgid_plural "%d waiting list entries removed."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin-dashboard.php:387
+#: includes/admin-dashboard.php:491
 msgid "Subscriber added to the waiting list."
 msgstr ""
 
-#: includes/admin-dashboard.php:388
+#: includes/admin-dashboard.php:492
 msgid "This email is already waiting for that product."
 msgstr ""
 
-#: includes/admin-dashboard.php:389
+#: includes/admin-dashboard.php:493
 msgid "Please choose a product and enter a valid email address."
 msgstr ""
 
-#: includes/admin-dashboard.php:399
+#: includes/admin-dashboard.php:503
 msgid ""
 "Nothing queued. Restock emails are only sent for in-stock products that "
 "have waiting customers."
 msgstr ""
 
-#: includes/admin-dashboard.php:401
+#: includes/admin-dashboard.php:505
 msgid ""
 "Nobody was emailed. Back in stock emails are only sent while the product is "
 "in stock."
 msgstr ""
 
-#: includes/admin-dashboard.php:426
+#: includes/admin-dashboard.php:530
 msgid "Add Subscriber"
 msgstr ""
 
-#: includes/admin-dashboard.php:427
+#: includes/admin-dashboard.php:531
 msgid "CSV Import & Export in Pro"
 msgstr ""
 
-#: includes/admin-dashboard.php:436
+#: includes/admin-dashboard.php:540
 msgid "Email"
 msgstr ""
 
-#: includes/admin-dashboard.php:437
+#: includes/admin-dashboard.php:541
 msgid "customer@example.com"
 msgstr ""
 
-#: includes/admin-dashboard.php:438 includes/common/common-functions.php:195
+#: includes/admin-dashboard.php:542 includes/common/common-functions.php:195
 #: templates/admin/products/products-list-template.php:77
 #: templates/admin/subscribers/subscribers-list-template.php:109
 msgid "Product"
 msgstr ""
 
-#: includes/admin-dashboard.php:439
+#: includes/admin-dashboard.php:543
 msgid "Search for a product or variation"
 msgstr ""
 
-#: includes/admin-dashboard.php:440
+#: includes/admin-dashboard.php:544
 msgid "Add to Waiting List"
 msgstr ""
 
-#: includes/admin-dashboard.php:455
+#: includes/admin-dashboard.php:559
 #: templates/front/myaccount/waiting-list-template.php:83
 msgid "Search"
 msgstr ""
 
-#: includes/admin-dashboard.php:471
+#: includes/admin-dashboard.php:575
 msgid "Products With Waiting Customers"
 msgstr ""
 
-#: includes/admin-dashboard.php:481
+#: includes/admin-dashboard.php:585
 msgid "Search Products"
 msgstr ""
 
-#: includes/admin-dashboard.php:501
+#: includes/admin-dashboard.php:605
 msgid "Subscribers per page"
 msgstr ""
 
-#: includes/admin-dashboard.php:510
+#: includes/admin-dashboard.php:614
 msgid "Products per page"
 msgstr ""
 
-#: includes/admin-dashboard.php:551
+#: includes/admin-dashboard.php:655
 msgid "Delete the selected waiting list entries? This cannot be undone."
 msgstr ""
 
-#: includes/admin-dashboard.php:552
+#: includes/admin-dashboard.php:656
 msgid "Email the selected customers now?"
 msgstr ""
 
-#: includes/admin-dashboard.php:555
+#: includes/admin-dashboard.php:659
 msgid "Email preview"
 msgstr ""
 
-#: includes/admin-dashboard.php:556
+#: includes/admin-dashboard.php:660
 msgid "Close"
 msgstr ""
 
-#: includes/admin-dashboard.php:557
+#: includes/admin-dashboard.php:661
 msgid "Sending..."
 msgstr ""
 
-#: includes/admin-dashboard.php:558 includes/front/front-functions.php:256
+#: includes/admin-dashboard.php:662 includes/front/front-functions.php:256
 msgid "Something went wrong. Please try again."
 msgstr ""
 
-#: includes/admin-dashboard.php:577
+#: includes/admin-dashboard.php:681
 #. translators: 1: plugin name, 2: five-star rating link.
 msgid ""
 "Thank you for using %1$s. If you like it, please leave us a %2$s rating. It "
 "means a lot to us!"
 msgstr ""
 
-#: includes/admin-dashboard.php:579
+#: includes/admin-dashboard.php:683
 msgid "five star"
 msgstr ""
 
@@ -1812,11 +1844,6 @@ msgstr ""
 
 #: templates/admin/products/products-list-template.php:106
 msgid "Clear waiting list"
-msgstr ""
-
-#: templates/admin/products/products-list-template.php:153
-#: templates/admin/subscribers/subscribers-list-template.php:278
-msgid "Product deleted"
 msgstr ""
 
 #: templates/admin/products/products-list-template.php:159
